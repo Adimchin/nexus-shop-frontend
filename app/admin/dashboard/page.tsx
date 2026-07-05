@@ -1,4 +1,6 @@
 import { DashboardCards } from "@/components/admin/dashboard/DashboardCards";
+import { Truck } from "lucide-react";
+import { List } from "lucide-react";
 
 export default function AdminDashboard() {
   return (
@@ -14,8 +16,8 @@ export default function AdminDashboard() {
         <DashboardCards />
       </section>
 
-      <section className="flex sm:flex-row flex-col gap-5">
-        <div className="grow-[0.5] bg-white border rounded-lg border-[#6F778E]/20 pb-6 min-w-0">
+      <section className="flex sm:flex-row flex-wrap flex-col gap-5">
+        <div className="flex-2 bg-white border rounded-lg border-[#6F778E]/20 pb-6 min-w-[360px] ">
           <p className="flex justify-between items-center bg-gray-50 py-6 px-4">
             <span className="font-semibold text-xl text-black/90">
               Recent Products
@@ -69,14 +71,28 @@ export default function AdminDashboard() {
           </div>
         </div>
         {/* */}
-        <div>
-          <div className="p-5 border bg-white rounded-lg border-[#6F778E]/20 h-40 w-70">
-            <p className="font-medium text-xl text-black/90 mb-5">Quick Actions</p>
-            <p className="px-4 py-3 space-x-4 bg-blue-700 text-white rounded-lg">
-             <span className="text-xl">+</span> 
-             <span className="cursor-pointer text-sm hover:underline">
-              Add Product
-             </span>
+        <div className="">
+          <div className="p-5 border bg-white rounded-lg border-[#6F778E]/20 w-70 space-y-2">
+            <p className="font-medium text-xl text-black/90">
+              Quick Actions
+            </p>
+            <p className="px-4 py-3 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold">
+              <span className="text-xl">+</span>
+              <span className="cursor-pointer text-sm hover:underline">
+                Add Product
+              </span>
+            </p>
+            <p className="px-4 py-3 space-x-4 bg-[#6F778E]/10 text-black rounded-lg flex items-center">
+              <List size={18} className="text-black/80"/>
+              <span className="cursor-pointer text-sm hover:underline">
+                Manage Categories
+              </span>
+            </p>
+            <p className="px-4 py-3 space-x-4 bg-[#6F778E]/10  text-black rounded-lg flex items-center">
+              <Truck size={18} className="text-black/80"/>
+              <span className="cursor-pointer text-sm hover:underline">
+                Review Shipment
+              </span>
             </p>
           </div>
           <div></div>
