@@ -4,7 +4,7 @@ import { List } from "lucide-react";
 
 export default function AdminDashboard() {
   return (
-    <main className="mx-5 sm:ml-62.5 mt-25">
+    <main className="bg-slate-50 sm:ml-52.5 sm:pl-10 mt-10 px-5 pt-15">
       <section className="mb-7">
         <p className="text-4xl text-black/90 font-bold">Good morning, Admin</p>
         <p className="font-sm text-[#6F778E]/80">
@@ -22,7 +22,7 @@ export default function AdminDashboard() {
             <span className="font-semibold text-xl text-black/90">
               Recent Products
             </span>
-            <span className="text-blue-500 cursor-pointer text-sm hover:underline">
+            <span className="text-blue-500 cursor-pointer text-sm ">
               View all
             </span>
           </p>
@@ -78,19 +78,19 @@ export default function AdminDashboard() {
             </p>
             <p className="px-4 py-3 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold">
               <span className="text-xl">+</span>
-              <span className="cursor-pointer text-sm hover:underline">
+              <span className="cursor-pointer text-sm ">
                 Add Product
               </span>
             </p>
             <p className="px-4 py-3 space-x-4 bg-[#6F778E]/10 text-black rounded-lg flex items-center">
               <List size={18} className="text-black/80"/>
-              <span className="cursor-pointer text-sm hover:underline">
+              <span className="cursor-pointer text-sm ">
                 Manage Categories
               </span>
             </p>
             <p className="px-4 py-3 space-x-4 bg-[#6F778E]/10  text-black rounded-lg flex items-center">
               <Truck size={18} className="text-black/80"/>
-              <span className="cursor-pointer text-sm hover:underline">
+              <span className="cursor-pointer text-sm ">
                 Review Shipment
               </span>
             </p>

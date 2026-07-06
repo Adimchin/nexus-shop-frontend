@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="bg-white backdrop-blur-md shadow-sm px-7 py-5 text-white fixed w-full right-0 top-0 flex items-center sm:pl-62.5">
+    <header className="bg-slate-50 backdrop-blur-md shadow-sm px-7 py-4 text-white fixed w-full right-0 top-0 flex items-center sm:pl-62.5">
       <section className="grow">
       <p className="text-[#6366F1] font-bold text-xl">Inventory Pro</p>
       </section>
