@@ -7,14 +7,14 @@ import Link from "next/link";
 
 export function SideNav() {
   return (
-    <nav className="fixed top-0 left-0 h-screen border-r-2 border-[#EEF0FF]/80 w-[220px] z-50 bg-slate-50 hidden py-6 px-4 sm:flex flex-col">
+    <nav className="fixed top-0 left-0 h-screen border-r-2 border-[#EEF0FF]/80 w-[220px] z-50 bg-slate-50 hidden py-6 px-4 md:flex flex-col">
       <div className="flex flex-col grow">
         <section className="mb-10">
           <p className="text-xl font-bold">Admin Console</p>
           <p className="text-sm text-[#6F778E]/80 font-semibold">Enterprise Management</p>
         </section>
 
-        <section className="text-[#6F778E]/80 grow">
+        <section className="text-[#6F778E]/80 text-sm grow ">
           <Link href={'/admin/dashboard'} className="flex p-3 items-center gap-4 rounded-md hover:bg-[#E1E0FF]/30">
             <LayoutDashboard />
             <p>Dashboard</p>
@@ -31,7 +31,7 @@ export function SideNav() {
           </Link>
         </section>
 
-        <section className="text-[#6F778E]/80">
+        <section className="text-[#6F778E]/80 text-sm">
          <Link href={'/admin/setting'} className="flex p-3 mb-3 items-center gap-4 rounded-md hover:bg-[#E1E0FF]/30">
             <Settings />
             <p>Settings</p>
