@@ -7,7 +7,7 @@ import {
 
 export default function ProductsPage() {
   return (
-    <main className="bg-slate-50 pb-8 pt-15 px-5 mt-10 md:ml-52.5 md:pl-10 space-y-5">
+    <main className="bg-slate-50 pb-8 pt-15 px-5 mt-10 sm:ml-52.5 sm:pl-10 space-y-5">
       <section className="flex justify-between">
         <div className="space-y-2">
           <p className="text-2xl text-black/90 font-semibold">Products</p>
@@ -21,8 +21,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="rounded-md border border-[#6F778E]/30 px-4 py-3 flex flex-col md:flex-row gap-3 md:items-center flex-wrap md:justify-end">
-        <div className="flex flex-col md:flex-row gap-4 flex-nowrap flex-2 text-sm md:items-center">
+      <section className="rounded-md border border-[#6F778E]/30 px-4 py-3 flex flex-col sm:flex-col md:flex-row gap-3 flex-wrap items-stretch md:items-start sm:justify-end">
+        <div className="flex flex-col md:flex-row gap-4 sm:flex-wrap md:flex-nowrap flex-2 text-sm">
           <p className="border rounded-md border-[#6F778E]/20 items-center gap-2 px-3 py-2 font-semibold flex flex-2">
             <Search size={14} className="text-[#6F778E] " />
             <input
@@ -53,13 +53,13 @@ export default function ProductsPage() {
             </select>
           </p>
         </div>
-        <div className="flex flex-col md:flex-row md:items-center gap-3 text-sm">
+        <div className="flex md:flex-row gap-3 text-sm md:items-center flex-col">
           <p className="font-sm text-[#6F778E]/80 hidden md:block">sort-by:</p>
-          <p className="min-w-27.5">
+          <p className="">
             <select
               name="sort-by"
               id=""
-              className="rounded-md border border-[#6F778E]/30 px-4 py-3 w-full"
+              className="rounded-md border border-[#6F778E]/30 px-4 py-3 min-w-27.5 w-full"
             >
               <option value="low-to-high">Name</option>
               <option value="high-to-low">Price</option>
