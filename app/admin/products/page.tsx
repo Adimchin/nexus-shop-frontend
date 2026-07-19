@@ -1,13 +1,14 @@
-import Products from "@/components/admin/products/products";
+import ProductsTable from "@/components/admin/products/productsTable";
 import { Search } from "lucide-react";
 import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { Suspense } from "react";
 
 export default function ProductsPage() {
   return (
-    <main className="bg-slate-50 pb-8 pt-15 px-5 mt-10 sm:ml-52.5 sm:pl-10 space-y-5">
+    <main className="bg-slate-50 pb-8 pt-25 px-5 sm:ml-52.5 sm:pl-10 space-y-5 h-screen min-h-fit">
       <section className="flex justify-between">
         <div className="space-y-2">
           <p className="text-2xl text-black/90 font-semibold">Products</p>
@@ -72,24 +73,8 @@ export default function ProductsPage() {
 
       <section className="rounded-md border border-[#6F778E]/30">
         <div className="overflow-x-auto text-left pb-4">
-          <table className="text-sm text-left text-gray-500 w-full min-w-[900px] whitespace-nowrap custom-scrollbar">
-            <thead className="text-xs text-gray-700 uppercase bg-[#6F778E]/10">
-              <tr>
-                <th className="px-6 py-3">Image</th>
-                <th className="px-6 pr-6">Product Name</th>
-                <th className="px-6 pr-6">Category</th>
-                <th className="px-6 pr-6">Price</th>
-                <th className="px-6 pr-6">Stock</th>
-                <th className="px-6 pr-6">featured</th>
-                <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4">Date Added</th>
-                <th className="px-6 py-4">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-             <Products />
-            </tbody>
-          </table>
+          <Suspense fallback={<div>Loading</div>}> <ProductsTable /></Suspense>
+        
         </div>
         <div className="py-3 px-4 text-sm flex items-center justify-between text-on-surface-variant">
           <p>Showing 1 to 10 of 50 entries</p>
