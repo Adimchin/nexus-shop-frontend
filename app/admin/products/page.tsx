@@ -5,6 +5,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Suspense } from "react";
+import Link from 'next/link' 
 
 export default function ProductsPage() {
   return (
@@ -15,10 +16,10 @@ export default function ProductsPage() {
           <p className="text-[#6F778E]/80 text-sm">Manage your products</p>
         </div>
         <div>
-          <p className="px-4 py-1 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold">
+          <Link href={'/admin/products/add'} className="px-4 py-1 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold">
             <span className="text-xl">+</span>
             <span className="cursor-pointer text-sm ">Add Product</span>
-          </p>
+          </Link>
         </div>
       </section>
 
@@ -73,7 +74,7 @@ export default function ProductsPage() {
 
       <section className="rounded-md border border-[#6F778E]/30">
         <div className="overflow-x-auto text-left pb-4">
-          <Suspense fallback={<div>Loading</div>}> <ProductsTable /></Suspense>
+          <Suspense fallback={<div>fetching products</div>}> <ProductsTable /></Suspense>
         
         </div>
         <div className="py-3 px-4 text-sm flex items-center justify-between text-on-surface-variant">
