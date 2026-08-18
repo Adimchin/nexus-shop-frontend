@@ -1,15 +1,49 @@
-'use client'
+"use client";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { productSchema } from "@/lib/product-schema";
 import { Save } from "lucide-react";
+import { useState } from "react";
+import { file } from "zod";
+import Image from "next/image";
+
+type File = {
+  name: string;
+  size: number;
+  type: string;
+  lastModified: number;
+};
+
 export default function AddProductsPage() {
+  const [uploadedFile, setUploadedFile] = useState<string | null>(null);
+  console.log(uploadedFile);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(productSchema),
+  });
+
+  const onFileUploadChange = (e: any) => {
+    const convertedFile = URL.createObjectURL(e.target.files[0]);
+    if(!convertedFile) return;
+    setUploadedFile(convertedFile)
+  };
+
   return (
     <>
-       <main className="bg-slate-50 pb-8 pt-25 px-5 sm:ml-52.5 sm:pl-10 space-y-5 h-screen min-h-fit">
+      <main className="bg-slate-50 pb-8 pt-25 px-5 sm:ml-52.5 sm:pl-10 space-y-5 h-screen min-h-fit">
         {/* Main Form Area */}
         <div className="flex-1 overflow-y-auto p-4 md:p-8 pb-16 relative">
-          <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <form
+            onSubmit={handleSubmit((data) => console.log(data))}
+            className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-6"
+          >
             {/* Left Column (Main details) */}
             <div className="lg:col-span-2 space-y-6 order-1 lg:order-none">
               {/* Basic Info Card */}
+
               <section className="bg-white border border-slate-200 rounded-lg p-4 md:p-6 shadow-sm hover:shadow-md transition-shadow">
                 <h2 className="text-xl font-semibold text-slate-900 mb-4">
                   Basic Information
@@ -20,35 +54,46 @@ export default function AddProductsPage() {
                       Product Name
                     </label>
                     <input
+                      {...register("name")}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      aria-invalid={Boolean(errors.name)}
                       className="w-full bg-white border border-slate-200 rounded-lg p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                       placeholder="e.g., Ergonomic Office Chair"
                       type="text"
                     />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-slate-900 mb-2">
-                      Slug (URL)
-                    </label>
-                    <div className="flex flex-col sm:flex-row">
-                      <span className="inline-flex items-center px-3 rounded-t-lg sm:rounded-t-none sm:rounded-l-lg border border-slate-200 bg-slate-50 text-slate-500 font-mono text-xs h-10 sm:h-auto border-b-0 sm:border-b sm:border-r-0">
-                        store.com/p/
-                      </span>
-                      <input
-                        className="flex-1 min-w-0 bg-white border border-slate-200 rounded-b-lg sm:rounded-b-none sm:rounded-r-lg p-2 font-mono text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
-                        placeholder="ergonomic-office-chair"
-                        type="text"
-                      />
-                    </div>
+                    {errors.name?.message && (
+                      <p
+                        id="name-error"
+                        role="alert"
+                        className="mt-1 text-sm text-red-500"
+                      >
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-900 mb-2">
                       Description
                     </label>
                     <textarea
+                      {...register("description")}
+                      aria-describedby={
+                        errors.description ? "description-error" : undefined
+                      }
+                      aria-invalid={Boolean(errors.description)}
                       className="w-full bg-white border border-slate-200 rounded-lg p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all resize-y"
                       placeholder="Detailed product description..."
                       rows={4}
                     ></textarea>
+                    {errors.description?.message && (
+                      <p
+                        id="description-error"
+                        role="alert"
+                        className="mt-1 text-sm text-red-500"
+                      >
+                        {errors.description.message}
+                      </p>
+                    )}
                   </div>
                 </div>
               </section>
@@ -57,7 +102,7 @@ export default function AddProductsPage() {
                 <h2 className="text-xl font-semibold text-slate-900 mb-4">
                   Media
                 </h2>
-                <div
+                <label
                   className="border-2 border-dashed border-slate-200 rounded-lg p-6 md:p-8 flex flex-col items-center justify-center bg-slate-50 hover:bg-slate-100 transition-all duration-200 cursor-pointer mb-4"
                   id="dropzone"
                 >
@@ -70,42 +115,22 @@ export default function AddProductsPage() {
                   <p className="text-sm text-slate-500 mt-1">
                     PNG, JPG up to 10MB
                   </p>
-                </div>
+                  <input type="file" className="hidden" onChange={onFileUploadChange}/>
+                </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
-                  {/* Image 1 */}
-                  <div className="relative group aspect-square rounded-lg border border-slate-200 overflow-hidden bg-slate-100">
-                    <img
-                      className="w-full h-full object-cover"
-                      data-alt="A clean, minimalist product photograph of a modern ergonomic office chair"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuB16V9ox_D1wk3fRiO-nJTdDp4E7AxpKVOpXU0YLtVQ4_hRWX6nkgXriUIaqoks4u7kponrbr4SnAv3Z5GLQZk_d_KgRSLOvZQTD_fYHEg8YyLBRzkJYSmuIuYr2PxTJPqAeDqkAhEyMCUtL-cMWCXEttwNf5KFQ1j4cdEVZgDAglYYEuzqJKxTQhvnfuZomh0mZqA7ELs6cCvpTuFwrP4-tkyvYHfz84km4NcaxSnoswtErQ34NqEum8gEAQs6VjHxDNiXjoN3IX0"
-                    />
-                    <button className="absolute top-2 right-2 p-1 bg-white/80 rounded backdrop-blur opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity hover:bg-red-50 text-red-600">
-                      <span className="material-symbols-outlined text-base">
-                        delete
-                      </span>
-                    </button>
-                    <div className="hidden sm:block absolute bottom-0 left-0 w-full bg-white/90 px-2 py-1 font-mono text-xs text-slate-900 border-t border-slate-200 truncate">
-                      front_view.jpg
-                    </div>
-                  </div>
-                  {/* Image 2 */}
-                  <div className="relative group aspect-square rounded-lg border border-slate-200 overflow-hidden bg-slate-100">
-                    <img
-                      className="w-full h-full object-cover"
+                  {/* Image */}
+                   {uploadedFile && (
+                       <div className="relative group w-50 rounded-lg border border-slate-200 overflow-hidden bg-slate-100">
+                     <img
+                    alt="product image"
+                   
+                      className="w-full"
                       data-alt="Close-up of adjustable armrest mechanism"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvdVQMPn0WOhHDfr8IGx5TmmzN8TA4nQZCd6LRHY7WCJfLQR8OM72Wt5fmPsXWc1zbiqpS7D89utRQt4X8xbUN89_w1ELXvehRBOLBUtXA7Ap9jojfE2naSCU28uJrAHicUkxxkF_k25AIs1y77B2UaY_j0tn5GBMC3nejwoyZNMZOr6EyWxIhM60qtDLJrI1vTnvSsjX5bcvyD4oHiBrDGeFgAS5sOOv9FtXLPbYo41WxI9c1mV2S0aa_Q0UAuWjDXBVod7ry68g"
+                      src={uploadedFile}
                     />
-                    <button className="absolute top-2 right-2 p-1 bg-white/80 rounded backdrop-blur opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity hover:bg-red-50 text-red-600">
-                      <span className="material-symbols-outlined text-base">
-                        delete
-                      </span>
-                    </button>
                   </div>
-                  <div className="aspect-square rounded-lg border border-dashed border-slate-200 flex items-center justify-center bg-white hover:bg-slate-50 cursor-pointer transition-colors">
-                    <span className="material-symbols-outlined text-slate-400">
-                      add
-                    </span>
-                  </div>
+                    )}
+                 
                 </div>
               </section>
               {/* Pricing & Inventory */}
@@ -124,11 +149,27 @@ export default function AddProductsPage() {
                           <span className="text-slate-500 text-sm">$</span>
                         </div>
                         <input
+                          {...register("regularPrice")}
+                          aria-describedby={
+                            errors.regularPrice
+                              ? "regular-price-error"
+                              : undefined
+                          }
+                          aria-invalid={Boolean(errors.regularPrice)}
                           className="w-full bg-white border border-slate-200 rounded-lg pl-8 p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                           placeholder="0.00"
                           type="text"
                         />
                       </div>
+                      {errors.regularPrice?.message && (
+                        <p
+                          id="regular-price-error"
+                          role="alert"
+                          className="mt-1 text-sm text-red-500"
+                        >
+                          {errors.regularPrice.message}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-900 mb-2">
@@ -139,11 +180,27 @@ export default function AddProductsPage() {
                           <span className="text-slate-500 text-sm">$</span>
                         </div>
                         <input
+                          {...register("discountedPrice")}
+                          aria-describedby={
+                            errors.discountedPrice
+                              ? "discounted-price-error"
+                              : undefined
+                          }
+                          aria-invalid={Boolean(errors.discountedPrice)}
                           className="w-full bg-white border border-slate-200 rounded-lg pl-8 p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                           placeholder="0.00"
                           type="text"
                         />
                       </div>
+                      {errors.discountedPrice?.message && (
+                        <p
+                          id="discounted-price-error"
+                          role="alert"
+                          className="mt-1 text-sm text-red-500"
+                        >
+                          {errors.discountedPrice.message}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </section>
@@ -154,36 +211,39 @@ export default function AddProductsPage() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-slate-900 mb-2">
-                        SKU
-                      </label>
-                      <input
-                        className="w-full bg-white border border-slate-200 rounded-lg p-2 font-mono text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all uppercase"
-                        placeholder="e.g., CHR-001-BLK"
-                        type="text"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-900 mb-2">
                         Available Stock
                       </label>
                       <input
+                      {...register("stock")}
                         className="w-full bg-white border border-slate-200 rounded-lg p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                         placeholder="0"
                         type="number"
                       />
+                      {errors.stock?.message && (
+                      <p
+                        id="name-error"
+                        role="alert"
+                        className="mt-1 text-sm text-red-500"
+                      >
+                        {errors.stock.message}
+                      </p>
+                    )}
                     </div>
                   </div>
                 </section>
                 {/*  Bottom Bar */}
-        <div className="bg-white border-t border-slate-200 p-4 flex flex-col sm:flex-row justify-end gap-4 shadow-sm">
-          <button className="w-full sm:w-auto px-6 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 text-sm font-medium hover:bg-slate-50 transition-colors duration-200">
-            Cancel
-          </button>
-          <button className="w-full sm:w-auto px-6 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors duration-200 flex items-center gap-2">
-            <Save size={16}/>
-            <span className="text-nowrap">Save Product</span>
-          </button>
-        </div>
+                <div className="bg-white border-t border-slate-200 p-4 flex flex-col sm:flex-row justify-end gap-4 shadow-sm">
+                  <button className="w-full sm:w-auto px-6 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 text-sm font-medium hover:bg-slate-50 transition-colors duration-200">
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto px-6 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors duration-200 flex items-center gap-2"
+                  >
+                    <Save size={16} />
+                    <span className="text-nowrap">Save Product</span>
+                  </button>
+                </div>
               </div>
             </div>
             {/* Right Column (Sidebar details) */}
@@ -205,6 +265,7 @@ export default function AddProductsPage() {
                     </div>
                     <div className="relative inline-block w-10 h-5 align-middle select-none">
                       <input
+                        {...register("isPublished")}
                         className="peer sr-only"
                         id="toggle1"
                         name="toggle"
@@ -226,6 +287,7 @@ export default function AddProductsPage() {
                     </div>
                     <div className="relative inline-block w-10 h-5 align-middle select-none">
                       <input
+                        {...register("isFeatured")}
                         className="peer sr-only"
                         id="toggle2"
                         name="toggle"
@@ -238,11 +300,11 @@ export default function AddProductsPage() {
                 </div>
               </section>
             </div>
-          </div>
+          </form>
+
           {/* Bottom spacing */}
           <div className="h-24 md:h-12"></div>
         </div>
-
       </main>
     </>
   );
