@@ -1,7 +1,7 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { productSchema } from "@/lib/product-schema";
+import { productSchema } from "@/lib/zod/product-schema";
 import { Save } from "lucide-react";
 import { useState } from "react";
 import { file } from "zod";
@@ -16,7 +16,7 @@ type File = {
 
 export default function AddProductsPage() {
   const [uploadedFile, setUploadedFile] = useState<string | null>(null);
-  console.log(uploadedFile);
+
   const {
     register,
     handleSubmit,
@@ -27,9 +27,15 @@ export default function AddProductsPage() {
 
   const onFileUploadChange = (e: any) => {
     const convertedFile = URL.createObjectURL(e.target.files[0]);
-    if(!convertedFile) return;
-    setUploadedFile(convertedFile)
+    if (!convertedFile) return;
+    setUploadedFile(convertedFile);
   };
+
+  const onSubmit = (data: any) => {
+    console.log(data);
+  };
+
+  const imageRegister = register("image");
 
   return (
     <>
@@ -37,7 +43,7 @@ export default function AddProductsPage() {
         {/* Main Form Area */}
         <div className="flex-1 overflow-y-auto p-4 md:p-8 pb-16 relative">
           <form
-            onSubmit={handleSubmit((data) => console.log(data))}
+            onSubmit={handleSubmit(onSubmit)}
             className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-6"
           >
             {/* Left Column (Main details) */}
@@ -110,28 +116,44 @@ export default function AddProductsPage() {
                     cloud_upload
                   </span>
                   <p className="text-sm font-medium text-slate-900 text-center">
-                    Click or drag images to upload
+                    Select image to upload
                   </p>
                   <p className="text-sm text-slate-500 mt-1">
-                    PNG, JPG up to 10MB
+                    PNG, JPG up to 2MB
                   </p>
-                  <input type="file" className="hidden" onChange={onFileUploadChange}/>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg"
+                    {...imageRegister}
+                    className="hidden"
+                    onChange={(e) => {
+                      imageRegister.onChange(e);
+                      onFileUploadChange(e);
+                    }}
+                  />
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
                   {/* Image */}
-                   {uploadedFile && (
-                       <div className="relative group w-50 rounded-lg border border-slate-200 overflow-hidden bg-slate-100">
-                     <img
-                    alt="product image"
-                   
-                      className="w-full"
-                      data-alt="Close-up of adjustable armrest mechanism"
-                      src={uploadedFile}
-                    />
-                  </div>
-                    )}
-                 
+                  {uploadedFile && (
+                    <div className="relative group w-50 rounded-lg border border-slate-200 overflow-hidden bg-slate-100">
+                      <img
+                        alt="product image"
+                        className="w-full"
+                        data-alt="Close-up of adjustable armrest mechanism"
+                        src={uploadedFile}
+                      />
+                    </div>
+                  )}
                 </div>
+                {errors.image && (
+                  <p
+                    id="image-error"
+                    role="alert"
+                    className="mt-1 text-sm text-red-500"
+                  >
+                   {errors.image.message}
+                  </p>
+                )}
               </section>
               {/* Pricing & Inventory */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -158,7 +180,7 @@ export default function AddProductsPage() {
                           aria-invalid={Boolean(errors.regularPrice)}
                           className="w-full bg-white border border-slate-200 rounded-lg pl-8 p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                           placeholder="0.00"
-                          type="text"
+                          type="number"
                         />
                       </div>
                       {errors.regularPrice?.message && (
@@ -214,25 +236,27 @@ export default function AddProductsPage() {
                         Available Stock
                       </label>
                       <input
-                      {...register("stock")}
+                        {...register("stock")}
                         className="w-full bg-white border border-slate-200 rounded-lg p-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all"
                         placeholder="0"
                         type="number"
                       />
-                      {errors.stock?.message && (
-                      <p
-                        id="name-error"
-                        role="alert"
-                        className="mt-1 text-sm text-red-500"
-                      >
-                        {errors.stock.message}
-                      </p>
-                    )}
+                      {errors.stock && (
+                        <p
+                          id="name-error"
+                          role="alert"
+                          className="mt-1 text-sm text-red-500"
+                        >
+                          {errors.stock.message}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </section>
-                {/*  Bottom Bar */}
-                <div className="bg-white border-t border-slate-200 p-4 flex flex-col sm:flex-row justify-end gap-4 shadow-sm">
+               
+              </div>
+               {/*  Bottom Bar */}
+                <div className="bg-white border-t border-slate-200 p-4 gap-4 shadow-sm max-w-min hidden lg:flex">
                   <button className="w-full sm:w-auto px-6 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 text-sm font-medium hover:bg-slate-50 transition-colors duration-200">
                     Cancel
                   </button>
@@ -244,7 +268,6 @@ export default function AddProductsPage() {
                     <span className="text-nowrap">Save Product</span>
                   </button>
                 </div>
-              </div>
             </div>
             {/* Right Column (Sidebar details) */}
             <div className="space-y-6 order-2 lg:order-none">
@@ -268,7 +291,6 @@ export default function AddProductsPage() {
                         {...register("isPublished")}
                         className="peer sr-only"
                         id="toggle1"
-                        name="toggle"
                         type="checkbox"
                       />
                       <div className="block w-10 h-5 rounded-full bg-slate-200 border border-slate-200 transition-colors duration-200 ease-in-out peer-checked:bg-indigo-100 peer-checked:border-indigo-600"></div>
@@ -290,7 +312,6 @@ export default function AddProductsPage() {
                         {...register("isFeatured")}
                         className="peer sr-only"
                         id="toggle2"
-                        name="toggle"
                         type="checkbox"
                       />
                       <div className="block w-10 h-5 rounded-full bg-slate-200 border border-slate-200 transition-colors duration-200 ease-in-out peer-checked:bg-indigo-100 peer-checked:border-indigo-600"></div>
@@ -299,6 +320,19 @@ export default function AddProductsPage() {
                   </label>
                 </div>
               </section>
+               {/*  Bottom Bar */}
+                <div className="bg-white border-t border-slate-200 p-4 gap-4 shadow-sm max-w-min flex lg:hidden">
+                  <button className="w-full sm:w-auto px-6 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 text-sm font-medium hover:bg-slate-50 transition-colors duration-200">
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto px-6 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors duration-200 flex items-center gap-2"
+                  >
+                    <Save size={16} />
+                    <span className="text-nowrap">Save Product</span>
+                  </button>
+                </div>
             </div>
           </form>
 
