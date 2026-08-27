@@ -1,46 +1,50 @@
-import {
-  Check,
-  X,
-  Pencil,
-  Trash,
-  ChevronRight,
-  ChevronLeft,
-} from "lucide-react";
+import { Check, X, Pencil, Trash } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { PaginationButtons } from "./paginationButtons";
 
-export default async function ProductsTable({ page }: { page: number }) {
+export default async function ProductsTable({
+  params,
+}: {
+  params: { page?: string; categories?: string; sort?: string };
+}) {
+  console.log("params", params.categories);
   const productPerPage = 5;
 
-  const currentPage = page ?? 1;
+  const currentPage = params.page ? Number(params.page) : 1;
 
   const start = (currentPage - 1) * productPerPage;
 
   const end = start + productPerPage - 1;
 
-  const { count, error: productsError } = await supabase
+  const filterQuery = supabase
     .from("products")
-    .select("*", { count: "exact", head: true });
+    .select("*", { count: "exact", head: false });
 
-  if (productsError) {
-    throw new Error(productsError.message);
+  if (params.categories !== "All" && params.categories !== undefined) {
+    filterQuery.eq("category", params.categories);
   }
 
-  const { data, error: paginatedPagesError } = await supabase
-    .from("products")
-    .select("*")
-    .range(start, end);
-
-  if (paginatedPagesError) {
-    throw new Error(paginatedPagesError.message);
+  if (params.sort === "newest-first") {
+    filterQuery.order("created_at", { ascending: false });
   }
 
+  if (params.sort === "oldest-first") {
+    filterQuery.order("created_at", { ascending: true });
+  }
+
+  const {
+    data: filteredData,
+    error: filteredDataError,
+    count,
+  } = await filterQuery.range(start, end);
+  if (filteredDataError) {
+    throw new Error(filteredDataError.message);
+  }
   const totalProducts = count ?? 0;
-  console.log("totalProducts", totalProducts);
 
   const totalPages = Math.ceil(totalProducts / productPerPage);
-  return data.length < 1 ? (
+  return filteredData.length < 1 ? (
     "No products available"
   ) : (
     <>
@@ -58,7 +62,7 @@ export default async function ProductsTable({ page }: { page: number }) {
           </tr>
         </thead>
         <tbody>
-          {data.map((product) => (
+          {filteredData.map((product) => (
             <tr
               key={product.id}
               className="bg-white border-b border-[#6F778E]/20  border-group hover:bg-[#6F778E]/10 transition-colors"

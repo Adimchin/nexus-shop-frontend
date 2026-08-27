@@ -1,13 +1,12 @@
 import ProductsTable from "@/components/admin/products/productsTable";
-import { Search } from "lucide-react";
 import { Suspense } from "react";
 import Link from "next/link";
+import { FilterSection } from "@/components/admin/products/filterSection";
 
 export default async function ProductsPage({searchParams}: {searchParams: Promise<{page?: string}>}) {
 
   const params = await searchParams;
 
-  const page = params.page ? Number(params.page) : 1;
 
 
   return (
@@ -29,59 +28,12 @@ export default async function ProductsPage({searchParams}: {searchParams: Promis
         </div>
       </section>
 
-      <section className="rounded-md border border-[#6F778E]/30 px-4 py-3 flex flex-col sm:flex-col md:flex-row gap-3 flex-wrap items-stretch md:items-start sm:justify-end">
-        <div className="flex flex-col md:flex-row gap-4 sm:flex-wrap md:flex-nowrap flex-2 text-sm">
-          <p className="border rounded-md border-[#6F778E]/20 items-center gap-2 px-3 py-2 font-semibold flex flex-2">
-            <Search size={14} className="text-[#6F778E] " />
-            <input
-              type="text"
-              placeholder="Search Inventory..."
-              className=" text-black text-sm font-medium focus:outline-0 w-full min-w-30"
-            ></input>
-          </p>
-          <p>
-            <select
-              name="categories"
-              id=""
-              className="rounded-md border border-[#6F778E]/30 px-4 py-3 w-full min-w-27.5"
-            >
-              <option value="Electronics">Electronics</option>
-              <option value="Furniture">Furniture</option>
-              <option value="Books">Books</option>
-            </select>
-          </p>
-          <p>
-            <select
-              name="status"
-              id=""
-              className="rounded-md border border-[#6F778E]/30 px-4 py-3 w-full min-w-27.5"
-            >
-              <option value="Published">Published</option>
-              <option value="Draft">Draft</option>
-            </select>
-          </p>
-        </div>
-        <div className="flex md:flex-row gap-3 text-sm md:items-center flex-col">
-          <p className="font-sm text-[#6F778E]/80 hidden md:block">sort-by:</p>
-          <p className="">
-            <select
-              name="sort-by"
-              id=""
-              className="rounded-md border border-[#6F778E]/30 px-4 py-3 min-w-27.5 w-full"
-            >
-              <option value="low-to-high">Name</option>
-              <option value="high-to-low">Price</option>
-              <option value="newest-first">Newest First</option>
-              <option value="oldest-first">Oldest First</option>
-            </select>
-          </p>
-        </div>
-      </section>
+      <FilterSection />
 
       <section className="rounded-md border border-[#6F778E]/30">
         <div className="overflow-x-auto text-left pb-2">
           <Suspense fallback={<div>fetching products</div>}>
-            <ProductsTable page={page} />
+            <ProductsTable params={params}/>
           </Suspense>
         </div>
       </section>
