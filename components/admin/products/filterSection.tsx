@@ -9,32 +9,31 @@ export function FilterSection() {
   const [filterValues, setFilterValues] = useState<{
     categories: string;
     sort: string;
+    search: string
   }>({
     categories: "All",
     sort: "None",
+    search: ''
   });
 
   const [isPending, startTransition] = useTransition();
 
   const router = useRouter();
 
-  useEffect(() => {
-    startTransition(() => {
-      router.push(
-        `?page=1&categories=${filterValues.categories}&sort=${filterValues.sort}`,
-      );
-    });
-  }, [filterValues, router]);
-
   const handleFilterChange = (e: any) => {
     e.preventDefault();
-    setFilterValues((prev) => {
-      return {
-        ...prev,
-        [e.target.name]: e.target.value,
-      };
+    const nextValues = {
+      ...filterValues,
+      [e.target.name]: e.target.value,
+    };
+    setFilterValues(nextValues);
+     startTransition(() => {
+      router.push(
+        `?page=1&categories=${nextValues.categories}&sort=${nextValues.sort}&search=${nextValues.search}`,
+      );
     });
   };
+  
   return (
     <section className="relative rounded-md border border-[#6F778E]/30 px-4 py-3 flex flex-col sm:flex-col md:flex-row gap-3 flex-wrap items-stretch md:items-start sm:justify-end">
       {isPending ? (
@@ -47,7 +46,9 @@ export function FilterSection() {
             <p className="border rounded-md border-[#6F778E]/20 items-center gap-2 px-3 py-2 font-semibold flex flex-2">
               <Search size={14} className="text-[#6F778E] " />
               <input
-                name=""
+                name="search"
+                onChange={handleFilterChange}
+                value={filterValues.search}
                 type="text"
                 placeholder="Search Inventory..."
                 className=" text-black text-sm font-medium focus:outline-0 w-full min-w-30"

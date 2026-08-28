@@ -6,7 +6,7 @@ import { PaginationButtons } from "./paginationButtons";
 export default async function ProductsTable({
   params,
 }: {
-  params: { page?: string; categories?: string; sort?: string };
+  params: { page?: string; categories?: string; sort?: string;search?: string };
 }) {
   console.log("params", params.categories);
   const productPerPage = 5;
@@ -33,6 +33,10 @@ export default async function ProductsTable({
     filterQuery.order("created_at", { ascending: true });
   }
 
+  if (params.search && params.search.trim() !== "") {
+    filterQuery.ilike("name", `%${params.search}%`);
+  }
+  
   const {
     data: filteredData,
     error: filteredDataError,
