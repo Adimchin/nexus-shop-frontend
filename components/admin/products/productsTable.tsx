@@ -1,5 +1,5 @@
 import { Check, X, Pencil, Trash } from "lucide-react";
-
+import {DeleteButton} from "./deleteButton";
 import { supabase } from "@/lib/supabase";
 import { PaginationButtons } from "./paginationButtons";
 
@@ -8,7 +8,7 @@ export default async function ProductsTable({
 }: {
   params: { page?: string; categories?: string; sort?: string;search?: string };
 }) {
-  console.log("params", params.categories);
+
   const productPerPage = 5;
 
   const currentPage = params.page ? Number(params.page) : 1;
@@ -36,7 +36,7 @@ export default async function ProductsTable({
   if (params.search && params.search.trim() !== "") {
     filterQuery.ilike("name", `%${params.search}%`);
   }
-  
+
   const {
     data: filteredData,
     error: filteredDataError,
@@ -128,14 +128,7 @@ export default async function ProductsTable({
                       <Pencil size={17} />
                     </span>
                   </button>
-                  <button
-                    className="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/50 rounded-md transition-colors"
-                    title="Delete"
-                  >
-                    <span className="material-symbols-outlined text-lg">
-                      <Trash size={17} />
-                    </span>
-                  </button>
+                 <DeleteButton productId={product.id}/>
                 </div>
               </td>
             </tr>
