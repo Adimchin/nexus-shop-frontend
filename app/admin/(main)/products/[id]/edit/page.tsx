@@ -14,7 +14,7 @@ export default async function EditPage({params: paramsPromise}: EditPageProps) {
   if (error) {
     console.error("Server Error fetching product data:", error.message);
     throw new Error(error.message);
-    
+
   }
 
   return(

@@ -51,7 +51,7 @@ const addProductService = async (product: {
     });
     const parsedRes = await res.json();
 
-  
+
     return parsedRes;
   } catch (err) {
     if (err instanceof Error) {
@@ -126,7 +126,7 @@ const updateProductService = async (productData: {
     });
     const parsedRes = await res.json();
 
-   
+
     return parsedRes;
   } catch (err) {
     if (err instanceof Error) {

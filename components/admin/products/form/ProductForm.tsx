@@ -65,14 +65,14 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
   );
   const [status, setStatus] = useState<Status>(null);
 
- 
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<ProductFormInput, unknown, ProductInput>({
     resolver: zodResolver(mode === "edit" ? productEditSchema : productAddSchema),
-    defaultValues: product
+    defaultValues: produc
       ? {
           name: product.name,
           description: product.description,
@@ -102,7 +102,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
     const productData = data;
     if (data.image?.length) {
       const file = data.image[0];
-     
+
       fileName = `${crypto.randomUUID()}-${file.name}`;
 
       setLoading(true);
@@ -126,7 +126,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
         ? await addProduct({ ...productData }, imageUrl)
         : { error: undefined };
 
-    
+
     const { error: editError } =
       mode === "edit"
         ? await updateProduct({ ...productData, image: String(imageUrl) }, id)
@@ -149,7 +149,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
       if (fileName) {
         await supabase.storage.from("products").remove([String(fileName)]);
       }
-     
+
       setStatus("Error updating product.");
       setLoading(false);
       return;
@@ -213,7 +213,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
                       : mode === "add"
                         ? "Save"
                         : "Update"}{" "}
-                  Product
+                  Produc
                 </span>
               </button>
             </div>
@@ -238,7 +238,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
                       : mode === "add"
                         ? "Save"
                         : "Update"}{" "}
-                  Product
+                  Produc
                 </span>
               </button>
             </div>
