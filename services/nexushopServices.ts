@@ -51,7 +51,6 @@ const addProductService = async (product: {
     });
     const parsedRes = await res.json();
 
-
     return parsedRes;
   } catch (err) {
     if (err instanceof Error) {
@@ -65,10 +64,13 @@ const addProductService = async (product: {
   }
 };
 const deleteProductService = async (productId: string) => {
-    try {
-    const res = await fetch(`${nexusShopBaseUrl}/api/v1/products/${productId}`, {
-      method: "DELETE",
-    });
+  try {
+    const res = await fetch(
+      `${nexusShopBaseUrl}/api/v1/products/${productId}`,
+      {
+        method: "DELETE",
+      },
+    );
     const parsedRes = await res.json();
 
     console.log("parsedRes from deleteProductService:", parsedRes);
@@ -80,16 +82,17 @@ const deleteProductService = async (productId: string) => {
     }
     console.error("An unknown error occurred while deleting the product.");
     return {
-      error: { message: "An unknown error occurred while deleting the product." },
+      error: {
+        message: "An unknown error occurred while deleting the product.",
+      },
     };
   }
 };
 
 const getProductService = async (productId: string) => {
-    try {
+  try {
     const res = await fetch(`${nexusShopBaseUrl}/api/v1/products/${productId}`);
     const parsedRes = await res.json();
-
 
     return parsedRes;
   } catch (err) {
@@ -99,24 +102,28 @@ const getProductService = async (productId: string) => {
     }
     console.error("An unknown error occurred while getting the product.");
     return {
-      error: { message: "An unknown error occurred while getting the product." },
+      error: {
+        message: "An unknown error occurred while getting the product.",
+      },
     };
   }
 };
 
-const updateProductService = async (productData: {
-  name: string;
-  description: string;
-  category: string;
-  price: number;
-  stock: number;
-  image: string
-  published: boolean;
-  featured: boolean;
-  discountedPrice?: number | undefined;
-}, id: string | undefined) => {
-
-    try {
+const updateProductService = async (
+  productData: {
+    name: string;
+    description: string;
+    category: string;
+    price: number;
+    stock: number;
+    image: string;
+    published: boolean;
+    featured: boolean;
+    discountedPrice?: number | undefined;
+  },
+  id: string | undefined,
+) => {
+  try {
     const res = await fetch(`${nexusShopBaseUrl}/api/v1/products/${id}`, {
       method: "PUT",
       headers: {
@@ -126,7 +133,6 @@ const updateProductService = async (productData: {
     });
     const parsedRes = await res.json();
 
-
     return parsedRes;
   } catch (err) {
     if (err instanceof Error) {
@@ -135,8 +141,41 @@ const updateProductService = async (productData: {
     }
     console.error("An unknown error occurred while updating the product.");
     return {
-      error: { message: "An unknown error occurred while updating the product." },
+      error: {
+        message: "An unknown error occurred while updating the product.",
+      },
     };
   }
 };
-export { getProducts, addProductService, deleteProductService, getProductService, updateProductService };
+
+const getDashboardStatsService = async () => {
+  try {
+    const res = await fetch(`${nexusShopBaseUrl}/api/v1/dashboard/stats`);
+    const parsedRes = await res.json();
+
+    console.log("stats", parsedRes);
+    return parsedRes;
+  } catch (err) {
+    if (err instanceof Error) {
+      console.error(err);
+      return { error: { message: err.message } };
+    }
+    console.error(
+      "An unknown error occurred while getting the dashboard stats.",
+    );
+    return {
+      error: {
+        message: "An unknown error occurred while getting the dashboard stats.",
+      },
+    };
+  }
+};
+
+export {
+  getProducts,
+  addProductService,
+  deleteProductService,
+  getProductService,
+  updateProductService,
+  getDashboardStatsService
+};
