@@ -213,7 +213,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
                       : mode === "add"
                         ? "Save"
                         : "Update"}{" "}
-                  Produc
+                  Product
                 </span>
               </button>
             </div>
@@ -238,7 +238,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
                       : mode === "add"
                         ? "Save"
                         : "Update"}{" "}
-                  Produc
+                  Product
                 </span>
               </button>
             </div>
