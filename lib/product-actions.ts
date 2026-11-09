@@ -1,7 +1,5 @@
 'use server'
-import {type ProductInput} from '@/lib/zod/product-schema'
-import { supabase } from './supabase'
-import { revalidatePath } from 'next/cache';
+import { addProductService, deleteProductService, updateProductService } from '@/services/nexushopServices';
 
 export async function addProduct(productData: {
   name: string;
@@ -14,21 +12,44 @@ export async function addProduct(productData: {
   discountedPrice?: number | undefined;
 }, image: string | undefined){
 console.log('sending product');
- const {error} = await supabase.from('products').insert({...productData, img_url: image})
- if(error){
-  return {success:false , error: error.message}
+ const { error, data} = await addProductService({...productData, image: image});
+
+ if (error){
+  return {error: error}
  }
- return {success:true}
+
+ return { data: data }
+
 }
 
 export async function deleteProduct(productId: string){
-  const { error } = await supabase
-  .from("products")
-  .delete()
-  .eq("id", productId);
-  if(error){
-  return {success:false , error: error.message}
+ const { error, data} = await deleteProductService(productId);
+
+ if (error){
+  return {error: error}
  }
- revalidatePath('/admin/products');
- return {success:true}
+ 
+ return { data: data}
+}
+
+export async function updateProduct(productData: {
+  name: string;
+  description: string;
+  category: string;
+  price: number;
+  stock: number;
+  image: string
+  published: boolean;
+  featured: boolean;
+  discountedPrice?: number | undefined;
+}, id: string | undefined){
+console.log('updating product', id);
+ const { error, data} = await updateProductService(productData, id);
+
+ if (error){
+  return {error: error}
+ }
+
+ return { data: data}
+
 }

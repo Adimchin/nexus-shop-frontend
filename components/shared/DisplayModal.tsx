@@ -1,12 +1,14 @@
 'use client'
 import type { Dispatch, SetStateAction } from "react";
 
-type ErrorDisplayProp = {
-  message: string,
-  setError: Dispatch<SetStateAction<string | null | undefined>>
-}
 
-export function ErrorDisplay({message , setError}: ErrorDisplayProp){
+type Status = string | null | undefined;
+
+type DisplayModalProp = {
+  message: Status,
+  setStatus: Dispatch<SetStateAction<Status>>
+}
+export function DisplayModal({message: message, setStatus}: DisplayModalProp){
 
   return(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
@@ -19,7 +21,7 @@ export function ErrorDisplay({message , setError}: ErrorDisplayProp){
 
     <button
       className="mt-5 rounded-md bg-slate-900 px-4 py-2 text-sm text-white"
-      onClick={() => {setError(null)}}
+      onClick={() => {setStatus(null)}}
     >
       Close
     </button>
