@@ -72,7 +72,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
     formState: { errors },
   } = useForm<ProductFormInput, unknown, ProductInput>({
     resolver: zodResolver(mode === "edit" ? productEditSchema : productAddSchema),
-    defaultValues: produc
+    defaultValues: product
       ? {
           name: product.name,
           description: product.description,
