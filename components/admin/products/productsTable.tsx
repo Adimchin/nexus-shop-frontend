@@ -6,6 +6,7 @@ import EmptyProducts from "./EmptyProducts";
 import ProductTableSkeleton from "./productLoadingSkeleton";
 import { DisplayModal } from "@/components/shared/DisplayModal";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function ProductsTable({
   filteredData, isPending
@@ -101,6 +102,7 @@ export default function ProductsTable({
               </td>
               <td className="px-6 py-4 text-right">
                 <div className="flex items-center justify-end gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
+                  <Link href={`/admin/products/${product.id}/edit`}>
                   <button
                     className="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-colors"
                     title="Edit"
@@ -109,6 +111,7 @@ export default function ProductsTable({
                       <Pencil size={17} />
                     </span>
                   </button>
+                  </Link>
                   <DeleteButton productId={product.id} setStatusMessage={setStatusMessage} />
                 </div>
               </td>
