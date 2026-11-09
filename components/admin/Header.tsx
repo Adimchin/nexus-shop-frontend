@@ -2,7 +2,7 @@ import { Bell, Search, Menu } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="bg-slate-50 backdrop-blur-md shadow-sm px-7 py-4 text-white fixed w-full right-0 top-0 flex items-center md:pl-62.5">
+    <header className="bg-slate-50 backdrop-blur-md shadow-sm px-7 py-4 text-white z-5 fixed w-full right-0 top-0 flex items-center md:pl-62.5">
       <section className="grow flex items-center gap-4">
         <Menu size={19} className="sm:hidden text-[#6F778E]"/>
         <p className="text-[#6366F1] font-bold text-xl">Inventory Pro</p>

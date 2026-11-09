@@ -76,12 +76,6 @@ export default function AdminDashboard() {
             <p className="font-medium text-xl text-black/90">
               Quick Actions
             </p>
-            <p className="px-4 py-3 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold">
-              <span className="text-xl">+</span>
-              <span className="cursor-pointer text-sm ">
-                Add Product
-              </span>
-            </p>
             <p className="px-4 py-3 space-x-4 bg-[#6F778E]/10 text-black rounded-lg flex items-center">
               <List size={18} className="text-black/80"/>
               <span className="cursor-pointer text-sm ">

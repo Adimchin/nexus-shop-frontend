@@ -1,9 +1,4 @@
-import { useForm } from "react-hook-form";
-import 
-
 export function SignUpForm() {
-const {register} = useForm()
-
   return (
     <form className="space-y-5">
       {/* Full Name Field */}
