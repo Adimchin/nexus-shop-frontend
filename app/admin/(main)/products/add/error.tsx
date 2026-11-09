@@ -12,7 +12,7 @@ export default function Error({error}: {error: Error}){
         {error.message}
       </p>
       </div>
-      
+
     </div>
   )
 }

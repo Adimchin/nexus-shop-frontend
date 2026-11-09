@@ -28,7 +28,7 @@ export async function deleteProduct(productId: string){
  if (error){
   return {error: error}
  }
- 
+
  return { data: data}
 }
 

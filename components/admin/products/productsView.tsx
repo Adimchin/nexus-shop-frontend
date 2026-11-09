@@ -30,13 +30,13 @@ export function ProductsView({totalPages, currentPage, filteredData}: ProductVie
   return (
       <div>
         <FilterSection startTransition={startTransition}/>
-  
+
         <section className="rounded-md border border-[#6F778E]/30 mt-6">
           <div className="overflow-x-auto text-left pb-2">
             <Suspense fallback={<div>fetching products</div>}>
               <ProductsTable filteredData={filteredData} isPending={isPending}/>
             </Suspense>
-           
+
           </div>
            <PaginationButtons
            productsLength={productsLength}
