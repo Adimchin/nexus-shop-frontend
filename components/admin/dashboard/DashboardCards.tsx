@@ -2,41 +2,7 @@ import { PackageSearch } from "lucide-react";
 import { formatNumber } from "@/utils/format-number";
 import { Star } from "lucide-react";
 import { TrendingUp } from "lucide-react";
-
-const dashBoardCardData = [
-  {
-    label: "TOTAL PRODUCTS",
-    value: formatNumber(12435),
-    Icon: PackageSearch,
-    tagValue: 12,
-    cardVariant: "default_blue",
-    tagVariant: "trend",
-  },
-  {
-    label: "FEATURED PRODUCTS",
-    value: formatNumber(350),
-    Icon: Star,
-    tagValue: "Steady",
-    cardVariant: "default_gray",
-    tagVariant: "steady",
-  },
-  {
-    label: "CATEGORIES",
-    value: formatNumber(12),
-    Icon: PackageSearch,
-    tagValue: 12,
-    cardVariant: "default_orange",
-    tagVariant: "trend",
-  },
-  {
-    label: "LOW STOCK",
-    value: formatNumber(15),
-    Icon: PackageSearch,
-    tagValue: "Needs Action",
-    cardVariant: "danger",
-    tagVariant: "danger",
-  },
-];
+import { getDashboardStatsService } from "@/services/nexushopServices";
 
 const iconStyles: Record<string, string> = {
   default_gray: "bg-gray-100 text-gray-500",
@@ -45,7 +11,49 @@ const iconStyles: Record<string, string> = {
   danger: "bg-red-100 text-red-500",
 };
 
-export function DashboardCards() {
+export async function DashboardCards() {
+
+  const {error, data} = await getDashboardStatsService();
+
+  if(error){
+    throw new Error(error.message)
+  };
+
+  const dashBoardCardData = [
+  {
+    label: "TOTAL PRODUCTS",
+    value: formatNumber(data.total_products),
+    Icon: PackageSearch,
+    tagValue: 12,
+    cardVariant: "default_blue",
+    tagVariant: "trend",
+  },
+  {
+    label: "FEATURED PRODUCTS",
+    value: formatNumber(data.featured_products),
+    Icon: Star,
+    tagValue: "Steady",
+    cardVariant: "default_gray",
+    tagVariant: "steady",
+  },
+  {
+    label: "CATEGORIES",
+    value: formatNumber(data.total_categories),
+    Icon: PackageSearch,
+    tagValue: 12,
+    cardVariant: "default_orange",
+    tagVariant: "trend",
+  },
+  {
+    label: "LOW STOCK",
+    value: formatNumber(data.low_stock),
+    Icon: PackageSearch,
+    tagValue: "Needs Action",
+    cardVariant: "danger",
+    tagVariant: "danger",
+  },
+];
+
   return dashBoardCardData.map((dashBoardCard) => (
     <div
       key={dashBoardCard.label}
