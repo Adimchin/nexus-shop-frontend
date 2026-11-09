@@ -1,13 +1,11 @@
-import ProductsTable from "@/components/admin/products/productsTable";
 import { Suspense } from "react";
 import Link from "next/link";
-import { FilterSection } from "@/components/admin/products/filterSection";
+import { ProductSection } from "@/components/admin/products/productsSection";
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
 
-export default async function ProductsPage({searchParams}: {searchParams: Promise<{page?: string}>}) {
+export default async function ProductsPage({searchParams}: {searchParams: Promise<{page?: string, category?: string, sort?: string, search?: string}>}) {
 
   const params = await searchParams;
-
-
 
   return (
 
@@ -27,16 +25,9 @@ export default async function ProductsPage({searchParams}: {searchParams: Promis
           </Link>
         </div>
       </section>
-
-      <FilterSection />
-
-      <section className="rounded-md border border-[#6F778E]/30">
-        <div className="overflow-x-auto text-left pb-2">
-          <Suspense fallback={<div>fetching products</div>}>
-            <ProductsTable params={params}/>
-          </Suspense>
-        </div>
-      </section>
+      <Suspense fallback={<LoadingSpinner size={14}/>}>
+      <ProductSection params={params}/>
+      </Suspense>
     </main>
   );
 }

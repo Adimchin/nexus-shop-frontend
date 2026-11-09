@@ -1,57 +1,38 @@
-import { Check, X, Pencil, Trash } from "lucide-react";
-import {DeleteButton} from "./deleteButton";
-import { supabase } from "@/lib/supabase";
-import { PaginationButtons } from "./paginationButtons";
+'use client'
 
-export default async function ProductsTable({
-  params,
+import { Check, X, Pencil } from "lucide-react";
+import { DeleteButton } from "./deleteButton";
+import EmptyProducts from "./EmptyProducts";
+import ProductTableSkeleton from "./productLoadingSkeleton";
+import { DisplayModal } from "@/components/shared/DisplayModal";
+import { useState } from "react";
+
+export default function ProductsTable({
+  filteredData, isPending
 }: {
-  params: { page?: string; categories?: string; sort?: string;search?: string };
+  filteredData: {
+    name: string;
+    price: number;
+    stock: number;
+    featured: boolean;
+    category: string;
+    id: string;
+    image: string;
+    discount_price: number;
+    published: boolean;
+    description: string;
+    created_at: string;
+  }[];
+  isPending: boolean
 }) {
+  const [statusMessage, setStatusMessage] = useState<string | undefined | null>(null);
 
-  const productPerPage = 5;
-
-  const currentPage = params.page ? Number(params.page) : 1;
-
-  const start = (currentPage - 1) * productPerPage;
-
-  const end = start + productPerPage - 1;
-
-  const filterQuery = supabase
-    .from("products")
-    .select("*", { count: "exact", head: false });
-
-  if (params.categories !== "All" && params.categories !== undefined) {
-    filterQuery.eq("category", params.categories);
-  }
-
-  if (params.sort === "newest-first") {
-    filterQuery.order("created_at", { ascending: false });
-  }
-
-  if (params.sort === "oldest-first") {
-    filterQuery.order("created_at", { ascending: true });
-  }
-
-  if (params.search && params.search.trim() !== "") {
-    filterQuery.ilike("name", `%${params.search}%`);
-  }
-
-  const {
-    data: filteredData,
-    error: filteredDataError,
-    count,
-  } = await filterQuery.range(start, end);
-  if (filteredDataError) {
-    throw new Error(filteredDataError.message);
-  }
-  const totalProducts = count ?? 0;
-
-  const totalPages = Math.ceil(totalProducts / productPerPage);
-  return filteredData.length < 1 ? (
-    "No products available"
+  return isPending ? <ProductTableSkeleton /> : filteredData.length < 1 ? (
+    <EmptyProducts />
   ) : (
+
     <>
+     {statusMessage && <DisplayModal message={statusMessage} setStatus={setStatusMessage}/>}
       <table className="text-sm text-left text-gray-500 w-full min-w-[900px] whitespace-nowrap custom-scrollbar">
         <thead className="text-xs text-gray-700 uppercase bg-[#6F778E]/10">
           <tr>
@@ -66,7 +47,7 @@ export default async function ProductsTable({
           </tr>
         </thead>
         <tbody>
-          {filteredData.map((product) => (
+          {filteredData?.map((product) => (
             <tr
               key={product.id}
               className="bg-white border-b border-[#6F778E]/20  border-group hover:bg-[#6F778E]/10 transition-colors"
@@ -75,44 +56,44 @@ export default async function ProductsTable({
                 <div className="w-15 h-15 rounded-md overflow-hidden">
                   <img
                     className="w-full h-full object-cover"
-                    data-alt="A sleek, minimalist wireless over-ear headphone in matte white, photographed on a clean light gray background with soft studio lighting, high-end e-commerce style."
-                    src={product.img_url}
+                    src={product.image}
+                    alt="A sleek, minimalist wireless over-ear headphone in matte white, photographed on a clean light gray background with soft studio lighting, high-end e-commerce style."
                   />
                 </div>
               </td>
               <td className="px-6 py-4">
                 <div className="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">
-                  {product.name}
+                  {product?.name}
                 </div>
                 <div className="font-mono-label text-mono-label text-on-surface-variant mt-0.5">
-                  SKU: {product.id}
+                  SKU: {product?.id}
                 </div>
               </td>
               <td className="px-6 py-4">
                 <span className="inline-flex items-center px-2 py-1 rounded-md bg-surface-container text-on-surface-variant font-mono-label text-mono-label border border-outline-variant/50">
-                  {product.category}
+                  {product?.category}
                 </span>
               </td>
               <td className="px-6 py-4 font-label-md text-label-md text-on-surface">
-                ${product.price}
+                ${product?.price}
               </td>
               <td className="px-6 py-4">
                 <div className="flex items-center gap-2">
                   <div
-                    className={`w-1.5 h-1.5 rounded-full ${product.stock > 10 ? "bg-emerald-500" : "bg-red-500"}`}
+                    className={`w-1.5 h-1.5 rounded-full ${product?.stock > 10 ? "bg-emerald-500" : "bg-red-500"}`}
                   ></div>
                   <span className="font-body-md text-body-md text-on-surface">
-                    {product.stock}
+                    {product?.stock}
                   </span>
                 </div>
               </td>
               <td className="px-6 py-4 text-center">
                 <span className="material-symbols-outlined text-amber-400 [font-variation-settings:'FILL'_1] text-xl">
-                  {product.featured ? <Check size={15} /> : <X size={15} />}
+                  {product?.featured ? <Check size={15} /> : <X size={15} />}
                 </span>
               </td>
               <td className="px-6 py-4 font-mono-label text-mono-label text-on-surface-variant">
-                {new Date(product.created_at).toLocaleDateString("en-US", {
+                {new Date(product?.created_at).toLocaleDateString("en-US", {
                   year: "numeric",
                   month: "short",
                   day: "numeric",
@@ -128,15 +109,13 @@ export default async function ProductsTable({
                       <Pencil size={17} />
                     </span>
                   </button>
-                 <DeleteButton productId={product.id}/>
+                  <DeleteButton productId={product.id} setStatusMessage={setStatusMessage} />
                 </div>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-
-      <PaginationButtons totalPages={totalPages} currentPage={currentPage} />
     </>
   );
 }

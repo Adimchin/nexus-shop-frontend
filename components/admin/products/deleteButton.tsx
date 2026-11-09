@@ -1,17 +1,18 @@
 "use client";
 import { Trash } from "lucide-react";
 import { deleteProduct } from "@/lib/product-actions";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function DeleteButton({ productId }: { productId: string }) {
-  const [error, setError] = useState<string | null>(null);
+interface DeleteButtonprop { productId: string, setStatusMessage: React.Dispatch<React.SetStateAction<string | undefined | null>> };
+
+export function DeleteButton({ productId, setStatusMessage }: DeleteButtonprop) {
+
   const router = useRouter();
 
   const handleProductDelete = async () => {
-    const { error: productError, success } = await deleteProduct(productId);
-    if (!success) {
-      setError(`Error: ${productError}`);
+    const { error: productError } = await deleteProduct(productId);
+    if (productError) {
+      setStatusMessage(`Error: ${productError}`);
       console.log(`Error: ${productError}`)
       return;
     }
@@ -19,11 +20,12 @@ export function DeleteButton({ productId }: { productId: string }) {
       params.set("page", "1");
 
       router.push(`?${params.toString()}`);
-    setError(`Success: Product deleted successfully`);
+    setStatusMessage(`Success: Product deleted successfully`);
     console.log('product deleted')
   };
   return (
     <>
+
     <button
       onClick={handleProductDelete}
       className="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/50 rounded-md transition-colors"
