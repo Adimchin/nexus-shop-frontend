@@ -141,7 +141,6 @@ export default function CategoriesPage() {
               <p className="text-sm text-[#6F778E]">Base Currency</p>
               <p className="mb-4">
                 <select
-                  value={"$US DOLLAR"}
                   className="border border-[#6F778E]/30 rounded-md p-2 w-full focus:outline-none"
                 >
                   <option value=""> USD ($) US - Dollar</option>

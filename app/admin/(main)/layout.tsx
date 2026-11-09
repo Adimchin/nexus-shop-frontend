@@ -1,7 +1,8 @@
 import { Header } from "@/components/admin/Header";
 import { SideNav } from "@/components/admin/SideNav";
+import {Suspense} from "react";
 
-export default function AdminLayout({
+export default function MainLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -10,7 +11,9 @@ export default function AdminLayout({
     <div>
       <Header />
       <SideNav />
-      {children}
+      <Suspense fallback={<div>Loading...</div>}>
+        {children}
+      </Suspense>
     </div>
   );
 }

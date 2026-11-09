@@ -8,8 +8,7 @@ const dashBoardCardData = [
     label: "TOTAL PRODUCTS",
     value: formatNumber(12435),
     Icon: PackageSearch,
-    tag: null,
-    trend: 12,
+    tagValue: 12,
     cardVariant: "default_blue",
     tagVariant: "trend",
   },
@@ -17,8 +16,7 @@ const dashBoardCardData = [
     label: "FEATURED PRODUCTS",
     value: formatNumber(350),
     Icon: Star,
-    tag: "Steady",
-    trend: null,
+    tagValue: "Steady",
     cardVariant: "default_gray",
     tagVariant: "steady",
   },
@@ -26,8 +24,7 @@ const dashBoardCardData = [
     label: "CATEGORIES",
     value: formatNumber(12),
     Icon: PackageSearch,
-    tag: null,
-    trend: 12,
+    tagValue: 12,
     cardVariant: "default_orange",
     tagVariant: "trend",
   },
@@ -35,8 +32,7 @@ const dashBoardCardData = [
     label: "LOW STOCK",
     value: formatNumber(15),
     Icon: PackageSearch,
-    tag: "Needs Action",
-    trend: null,
+    tagValue: "Needs Action",
     cardVariant: "danger",
     tagVariant: "danger",
   },
@@ -76,10 +72,10 @@ export function DashboardCards() {
           {dashBoardCard.tagVariant === "trend" ? (
             <p className="flex items-center gap-2 text-sm text-blue-500 py-1 px-2 rounded-lg bg-blue-50">
               <TrendingUp size={15} />
-              <span>+${dashBoardCard.trend}%</span>
+              <span>+${dashBoardCard.tagValue}%</span>
             </p>
           ) : (
-            dashBoardCard.tag
+            dashBoardCard.tagValue
           )}
         </div>
       </div>
