@@ -65,13 +65,14 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
   );
   const [status, setStatus] = useState<Status>(null);
 
-
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<ProductFormInput, unknown, ProductInput>({
-    resolver: zodResolver(mode === "edit" ? productEditSchema : productAddSchema),
+    resolver: zodResolver(
+      mode === "edit" ? productEditSchema : productAddSchema,
+    ),
     defaultValues: product
       ? {
           name: product.name,
@@ -126,7 +127,6 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
         ? await addProduct({ ...productData }, imageUrl)
         : { error: undefined };
 
-
     const { error: editError } =
       mode === "edit"
         ? await updateProduct({ ...productData, image: String(imageUrl) }, id)
@@ -154,12 +154,12 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
       setLoading(false);
       return;
     } else if (!editError && mode === "edit") {
-       // Database update succeeded. Now delete the old image.
+      // Database update succeeded. Now delete the old image.
       const oldImagePath = getStoragePath(String(product?.image));
 
       console.log("oldImagePath", oldImagePath);
 
-      try{
+      try {
         await supabase.storage.from("products").remove([oldImagePath]);
       } catch (err) {
         console.error("Error deleting old image:", err);
@@ -228,16 +228,19 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
                 type="submit"
                 className="w-full sm:w-auto px-6 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors duration-200 flex items-center gap-2"
               >
-                <Save size={16} />
+                {loading ? (
+                  <div className="h-6 w-6 animate-spin rounded-full border-4 border-slate-300 border-t-slate-900" />
+                ) : (
+                  <Save size={16} />
+                )}
                 <span className="text-nowrap">
-                  {" "}
                   {loading && mode === "add"
-                    ? "saving"
+                    ? "Saving "
                     : loading && mode === "edit"
-                      ? "updating"
+                      ? "Updating "
                       : mode === "add"
-                        ? "Save"
-                        : "Update"}{" "}
+                        ? "Save "
+                        : "Update "}
                   Product
                 </span>
               </button>
