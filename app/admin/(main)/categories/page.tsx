@@ -1,6 +1,10 @@
-import { Trash, Pencil, ChevronRight, ChevronLeft, Image } from "lucide-react";
+import { ProductSection } from "@/components/admin/products/productsSection";
+import { Image } from "lucide-react";
 
-export default function CategoriesPage() {
+export default async function CategoriesPage({searchParams}: {searchParams: Promise<{page?: string}>}) {
+
+  const params = await searchParams;
+
   return (
     <main className="bg-slate-50 sm:ml-52.5 sm:pl-10 px-5 pt-25 space-y-7 pb-4 min-h-fit h-screen">
       <section className="flex justify-between">
@@ -23,91 +27,10 @@ export default function CategoriesPage() {
           <p className="text-xl text-black/90 font-semibold py-4 px-6 bg-[#6F778E]/5 border-b border-[#6F778E]/10">
             Product Categories
           </p>
-          <div className="overflow-x-auto min-w-0 w-full">
-            <table className="w-full text-sm bg-white min-w-120">
-              <thead>
-                <tr className="text-left text-[#6F778E]/80 text-sm bg-[#6F778E]/5 uppercase border-b border-[#6F778E]/20">
-                  <th className="px-6 py-2">Category Name</th>
-                  <th className="px-6 py-2 text-center">Products</th>
-                  <th className="pr-6 py-2 text-end">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-[#6F778E]/20">
-                  <td className="px-6 py-4 font-label-md text-label-md text-on-surface">
-                    Electronics
-                  </td>
-                  <td className="text-center px-6 py-4">
-                    <span className="py-1 text-[#6F778E]/90 px-5 rounded-full bg-[#6F778E]/20 font-semibold">
-                      1288
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-end">
-                    <div className="flex items-center justify-end gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
-                      <button
-                        className="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-colors"
-                        title="Edit"
-                      >
-                        <span className="material-symbols-outlined text-lg">
-                          <Pencil size={17} />
-                        </span>
-                      </button>
-                      <button
-                        className="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/50 rounded-md transition-colors"
-                        title="Delete"
-                      >
-                        <span className="material-symbols-outlined text-lg">
-                          <Trash size={17} />
-                        </span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b border-[#6F778E]/20">
-                  <td className="px-6 py-4 font-label-md text-label-md text-on-surface">
-                    Electronics
-                  </td>
-                  <td className="text-center px-6 py-4">
-                    <span className="py-1 text-[#6F778E]/90 px-5 rounded-full bg-[#6F778E]/20 font-semibold">
-                      1288
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-end">
-                    <div className="flex items-center justify-end gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
-                      <button
-                        className="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-colors"
-                        title="Edit"
-                      >
-                        <span className="material-symbols-outlined text-lg">
-                          <Pencil size={17} />
-                        </span>
-                      </button>
-                      <button
-                        className="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/50 rounded-md transition-colors"
-                        title="Delete"
-                      >
-                        <span className="material-symbols-outlined text-lg">
-                          <Trash size={17} />
-                        </span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="py-3 px-4 text-sm flex items-center justify-between text-on-surface-variant">
-            <p>Showing 1 to 10 of 50 entries</p>
-            <div className="flex items-center gap-2">
-              <button className="cursor-pointer hover:bg-surface-container/50 rounded-md p-2 border border-[#6F778E]/30">
-                <ChevronLeft size={15} />
-              </button>
-              <button className="cursor-pointer hover:bg-surface-container/50 rounded-md p-2 border border-[#6F778E]/30">
-                <ChevronRight size={15} />
-              </button>
-            </div>
-          </div>
+          
+          {/* product section*/}
+          <ProductSection params={params} page="categories"/>
+         
         </div>
         <div className=" w-70 rounded-md border border-[#6F778E]/30 p-4 space-y-4">
           <p className="flex pb-4 border-b-2 border-[#6F778E]/20">
