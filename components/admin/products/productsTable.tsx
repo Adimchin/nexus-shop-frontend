@@ -9,7 +9,7 @@ import { useState } from "react";
 import Link from "next/link";
 
 export default function ProductsTable({
-  filteredData, isPending
+  filteredData, isPending, page
 }: {
   filteredData: {
     name: string;
@@ -23,13 +23,14 @@ export default function ProductsTable({
     published: boolean;
     description: string;
     created_at: string;
-  }[];
-  isPending: boolean
+  }[],
+  isPending: boolean,
+  page: string
 }) {
   const [statusMessage, setStatusMessage] = useState<string | undefined | null>(null);
 
   return isPending ? <ProductTableSkeleton /> : filteredData.length < 1 ? (
-    <EmptyProducts />
+    <EmptyProducts page={page} />
   ) : (
 
     <>
@@ -112,7 +113,7 @@ export default function ProductsTable({
                     </span>
                   </button>
                   </Link>
-                  <DeleteButton productId={product.id} setStatusMessage={setStatusMessage} />
+                  <DeleteButton productId={product.id} setStatusMessage={setStatusMessage} page={page} category={product.category}/>
                 </div>
               </td>
             </tr>

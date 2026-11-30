@@ -6,9 +6,10 @@ import { useRouter } from "next/navigation";
 
 type filterSectionProp = {
   startTransition: TransitionStartFunction;
+  page: string;
 };
 
-export function FilterSection({ startTransition }: filterSectionProp) {
+export function FilterSection({ startTransition, page }: filterSectionProp) {
   const [filterValues, setFilterValues] = useState<{
     categories: string;
     sort: string;
@@ -38,7 +39,7 @@ export function FilterSection({ startTransition }: filterSectionProp) {
   };
 
   return (
-    <section className="relative rounded-md border border-[#6F778E]/30 px-4 py-3 flex flex-col sm:flex-col md:flex-row gap-3 flex-wrap items-stretch md:items-start sm:justify-end">
+    <section className="relative rounded-md border border-[#6F778E]/30 px-4 py-3 mb-6 flex flex-col sm:flex-col md:flex-row gap-3 flex-wrap items-stretch md:items-start sm:justify-end">
       <>
         <div className="flex flex-col md:flex-row gap-4 sm:flex-wrap md:flex-nowrap flex-2 text-sm">
           <p className="border rounded-md border-[#6F778E]/20 items-center gap-2 px-3 py-2 font-semibold flex flex-2">
