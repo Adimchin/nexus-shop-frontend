@@ -10,18 +10,22 @@ export function PaginationButtons({
   totalPages,
   currentPage,
   startTransition,
-  productsLength
+  productsLength,
+  page,
 }: {
   totalPages: number;
   currentPage: number;
   startTransition: TransitionStartFunction;
-  productsLength: number
+  productsLength: number;
+  page: string
 }) {
   const router = useRouter();
   const [startpage, setStartPage] = useState(1);
+  const basePath = page === 'products' ? `/admin/products` : `/admin/dashboard`
+
   return (
     productsLength <= 0 ? null :
-    (<div className="py-7 px-4 text-sm flex items-center justify-between text-on-surface-variant">
+    (<div className="py-7 px-4 text-sm flex items-center justify-between text-on-surface-variant ">
       <p>
         Showing Page {currentPage} of {totalPages}
       </p>
@@ -42,7 +46,7 @@ export function PaginationButtons({
             { length: Math.min(3, totalPages - startpage + 1) },
             (_, i) => startpage + i,
           ).map((numb: number) => (
-            <Link href={`/admin/products?page=${numb}`} key={numb}>
+            <Link href={`${basePath}?page=${numb}`} key={numb}>
               <button
                 className="cursor-pointer"
                 onClick={() => {
