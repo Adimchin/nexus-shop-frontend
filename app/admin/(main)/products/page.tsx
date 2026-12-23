@@ -3,12 +3,19 @@ import Link from "next/link";
 import { ProductSection } from "@/components/admin/products/productsSection";
 import LoadingSpinner from "@/components/shared/LoadingSpinner";
 
-export default async function ProductsPage({searchParams}: {searchParams: Promise<{page?: string, category?: string, sort?: string, search?: string}>}) {
-
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    page?: string;
+    category?: string;
+    sort?: string;
+    search?: string;
+  }>;
+}) {
   const params = await searchParams;
 
   return (
-
     <main className="bg-slate-50 pb-8 pt-25 px-5 sm:ml-52.5 sm:pl-10 space-y-5 h-screen min-h-fit">
       <section className="flex justify-between">
         <div className="space-y-2">
@@ -25,9 +32,12 @@ export default async function ProductsPage({searchParams}: {searchParams: Promis
           </Link>
         </div>
       </section>
-      <Suspense fallback={<LoadingSpinner size={14}/>}>
-      <ProductSection params={params}/>
-      </Suspense>
+
+     
+        <Suspense fallback={<LoadingSpinner size={14} />}>
+          <ProductSection params={params} page="products" />
+        </Suspense>
+      
     </main>
   );
 }

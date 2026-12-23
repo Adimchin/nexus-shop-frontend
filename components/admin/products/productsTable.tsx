@@ -49,7 +49,7 @@ export default function ProductsTable({
           </tr>
         </thead>
         <tbody>
-          {filteredData?.map((product) => (
+          {filteredData?.map((product, index) => (
             <tr
               key={product.id}
               className="bg-white border-b border-[#6F778E]/20  border-group hover:bg-[#6F778E]/10 transition-colors"

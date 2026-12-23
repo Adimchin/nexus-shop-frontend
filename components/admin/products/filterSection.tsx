@@ -1,24 +1,54 @@
 "use client";
 import type { TransitionStartFunction } from "react";
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
+import nexusShopBaseUrl from "@/api/nexushopApi";
 
 type filterSectionProp = {
   startTransition: TransitionStartFunction;
   page: string;
 };
 
+type Categories = {
+  name: string;
+  id: string;
+}[];
+
 export function FilterSection({ startTransition, page }: filterSectionProp) {
   const [filterValues, setFilterValues] = useState<{
-    categories: string;
+    category: string;
     sort: string;
     search: string;
   }>({
-    categories: "All",
+    category: "All",
     sort: "None",
     search: "",
   });
+
+  const [categories, setCategories] = useState<Categories>([]);
+
+  useEffect(() => {
+    const getCategories = async () => {
+      try {
+        const res = await fetch(`${nexusShopBaseUrl}/api/v1/categories`);
+        const { data, error } = await res.json();
+        if (error) {
+          console.log(error);
+          return { error };
+        }
+        
+        setCategories(data);
+        return { data };
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    getCategories();
+  }, []);
+
+  console.log(categories)
 
   const router = useRouter();
 
@@ -33,7 +63,7 @@ export function FilterSection({ startTransition, page }: filterSectionProp) {
     setFilterValues(nextValues);
     startTransition(() => {
       router.push(
-        `?page=1&categories=${nextValues.categories}&sort=${nextValues.sort}&search=${nextValues.search}`,
+        `?page=1&categories=${nextValues.category}&sort=${nextValues.sort}&search=${nextValues.search}`,
       );
     });
   };
@@ -55,16 +85,17 @@ export function FilterSection({ startTransition, page }: filterSectionProp) {
           </p>
           <p>
             <select
-              name="categories"
-              value={filterValues.categories}
+              name="category"
+              value={filterValues.category}
               onChange={handleFilterChange}
               id=""
               className="rounded-md border border-[#6F778E]/30 px-4 py-3 w-full min-w-27.5"
             >
               <option value="All">All</option>
-              <option value="electronics">Electronics</option>
-              <option value="furniture">Furniture</option>
-              <option value="books">Books</option>
+
+              {categories?.map((category) => (
+                <option value={category.id} key={category.id}>{category.name}</option>
+              ))}
             </select>
           </p>
           <p>

@@ -2,7 +2,8 @@ import { PackageSearch } from "lucide-react";
 import { formatNumber } from "@/utils/format-number";
 import { Star } from "lucide-react";
 import { TrendingUp } from "lucide-react";
-import { getDashboardStatsService } from "@/services/nexushopServices";
+import { getDashboardStatsService } from "@/services/nexushop/productServices";
+import { cookies } from "next/headers";
 
 const iconStyles: Record<string, string> = {
   default_gray: "bg-gray-100 text-gray-500",
@@ -12,8 +13,9 @@ const iconStyles: Record<string, string> = {
 };
 
 export async function DashboardCards() {
+const jwtToken = (await cookies()).get('jwt')?.value;
 
-  const {error, data} = await getDashboardStatsService();
+  const {error, data} = await getDashboardStatsService(jwtToken);
 
   if(error){
     throw new Error(error.message)

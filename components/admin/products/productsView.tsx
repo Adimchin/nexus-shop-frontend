@@ -24,20 +24,28 @@ type ProductViewProps = {
   }[];
   page: string;
   categories: {
-    category: string;
-    count: number;
-  }[]
+    id: string;
+    name: string;
+    description?: string | null;
+    img_url: string;
+    total_categories?: string;
+    category_total?: number | string;
+  }[] | undefined;
 };
 export function ProductsView({
   totalPages,
   currentPage,
   filteredData,
   page,
-  categories
+  categories,
 }: ProductViewProps) {
   const [isPending, startTransition] = useTransition();
 
-  const productsLength = filteredData ? filteredData.length : 0;
+  const itemsLength = filteredData
+    ? filteredData.length
+    : categories
+      ? categories.length
+      : 0;
 
   return (
     <div>
@@ -53,10 +61,10 @@ export function ProductsView({
         <div className="overflow-x-auto text-left">
           <Suspense fallback={<div>fetching products</div>}>
             {page === "categories" ? (
-              <CategoriesTable categories={categories}/>
+              <CategoriesTable isPending={isPending} categories={categories} />
             ) : (
               <ProductsTable
-              page={page}
+                page={page}
                 filteredData={filteredData}
                 isPending={isPending}
               />
@@ -65,7 +73,7 @@ export function ProductsView({
         </div>
         <PaginationButtons
           page={page}
-          productsLength={productsLength}
+          itemsLength={itemsLength}
           totalPages={totalPages}
           currentPage={currentPage}
           startTransition={startTransition}
