@@ -62,19 +62,20 @@ const login = async (loginData: {
   }
 
   const { error, message, data, token, remember } = parsedRes;
-  console.log("parsedRes", parsedRes);
+
+  // Only set the cookie after a successful login. Setting it first would
+  // store an undefined/empty token when the credentials are wrong.
+  if (error || !token) {
+    return { error: error ?? { message: "login failed" } };
+  }
 
   const cookieStore = await cookies();
 
   cookieStore.set("jwt", token, {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production",
     maxAge: remember ? 30 * 24 * 60 * 60 : 24 * 60 * 60,
   });
-
-  if (error) {
-    return { error };
-  }
 
   return { status: "success", message, data };
 };
@@ -85,7 +86,7 @@ const logout = async () => {
 
     cookieStore.set("jwt", "", {
       httpOnly: true,
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       maxAge: 0,
     });
 
