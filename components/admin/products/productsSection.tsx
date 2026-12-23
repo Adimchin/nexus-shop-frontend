@@ -3,7 +3,7 @@ import {
   getProducts,
   getRecentProductsService,
   getCategoriesService,
-} from "@/services/nexushopServices";
+} from "@/services/nexushop/productServices";
 
 type ProductsSectionProp = {
   params: {
@@ -23,27 +23,37 @@ export async function ProductSection({ params, page }: ProductsSectionProp) {
   const offset = 5 * (currentPage - 1);
 
   let filteredData;
-  let error
+  let error;
   let count;
   let categoriesData;
+
   if (page === "products") {
     const parsedRes = await getProducts(params, offset);
 
     filteredData = parsedRes.data;
-   error = parsedRes.error;
+    error = parsedRes.error;
     count = parsedRes.count;
   } else if (page === "dashboard") {
-    const parsedRes = await getRecentProductsService();
+    const parsedRes = await getRecentProductsService(offset);
 
     filteredData = parsedRes.data;
     error = parsedRes.error;
     count = parsedRes.count;
   } else {
-    const parsedRes = await getCategoriesService();
-
-    categoriesData = parsedRes.data;
-
-    error = parsedRes.error;
+    const parsedRes = await getCategoriesService(offset);
+     console.log("parsedRes", parsedRes)
+    if ("data" in parsedRes) {
+      categoriesData = parsedRes.data;
+     
+    }
+    if ("count" in parsedRes) {
+     
+      count = parsedRes?.count ?? 0;
+       console.log('totalPages', count)
+    }
+    if ("error" in parsedRes) {
+      error = parsedRes.error;
+    }
   }
 
   if (error) {
@@ -57,7 +67,7 @@ export async function ProductSection({ params, page }: ProductsSectionProp) {
   return (
     <div>
       <ProductsView
-      categories={categoriesData}
+        categories={categoriesData}
         page={page}
         totalPages={totalPages}
         filteredData={filteredData}

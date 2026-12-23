@@ -1,5 +1,6 @@
 import { ProductSection } from "@/components/admin/products/productsSection";
 import { Image } from "lucide-react";
+import Link from "next/link";
 
 export default async function CategoriesPage({searchParams}: {searchParams: Promise<{page?: string}>}) {
 
@@ -15,10 +16,13 @@ export default async function CategoriesPage({searchParams}: {searchParams: Prom
           </p>
         </div>
         <div>
-          <p className="px-4 py-1 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold">
+          <Link
+            href="/admin/categories/add"
+            className="px-4 py-1 space-x-4 bg-blue-700 text-white rounded-lg flex items-center font-semibold hover:bg-blue-800 transition-colors"
+          >
             <span className="text-xl">+</span>
-            <span className="cursor-pointer text-sm ">New Category</span>
-          </p>
+            <span className="cursor-pointer text-sm">New Category</span>
+          </Link>
         </div>
       </section>
 

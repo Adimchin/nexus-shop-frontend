@@ -3,28 +3,27 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Link from "next/link";
 import type { TransitionStartFunction } from "react";
 
 export function PaginationButtons({
   totalPages,
   currentPage,
   startTransition,
-  productsLength,
+  itemsLength,
   page,
 }: {
   totalPages: number;
   currentPage: number;
   startTransition: TransitionStartFunction;
-  productsLength: number;
+  itemsLength: number;
   page: string
 }) {
   const router = useRouter();
   const [startpage, setStartPage] = useState(1);
-  const basePath = page === 'products' ? `/admin/products` : `/admin/dashboard`
+  const basePath = page === 'products' ? `/admin/products` : page === "dashboard" ? `/admin/dashboard` : `/admin/categories`
 
   return (
-    productsLength <= 0 ? null :
+    itemsLength <= 0 ? null :
     (<div className="py-7 px-4 text-sm flex items-center justify-between text-on-surface-variant ">
       <p>
         Showing Page {currentPage} of {totalPages}
@@ -46,18 +45,19 @@ export function PaginationButtons({
             { length: Math.min(3, totalPages - startpage + 1) },
             (_, i) => startpage + i,
           ).map((numb: number) => (
-            <Link href={`${basePath}?page=${numb}`} key={numb}>
+           
               <button
+              key={numb}
                 className="cursor-pointer"
                 onClick={() => {
                   startTransition(() => {
-                    router.push(`/admin/products?page=${numb}`);
+                    router.push(`${basePath}?page=${numb}`);
                   });
                 }}
               >
                 {numb}
               </button>
-            </Link>
+           
           ))}
         </div>
         {totalPages > startpage + 2 && (

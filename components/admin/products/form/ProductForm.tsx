@@ -9,36 +9,16 @@ import {
   type ProductInput,
 } from "@/lib/zod/product-schema";
 import { Save } from "lucide-react";
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { addProduct, updateProduct } from "@/lib/product-actions";
-import { supabase } from "@/lib/supabase";
+import { getAllCategories } from "@/lib/category-actions";
 import { DisplayModal } from "@/components/shared/DisplayModal";
 import { BasicInformation } from "@/components/admin/products/form/BasicInformation";
 import { ProductMedia } from "@/components/admin/products/form/ProductMedia";
 import { PricingInventory } from "@/components/admin/products/form/PricingInventory";
 import { PublishingPanel } from "@/components/admin/products/form/PublishingPanel";
 import { getStoragePath } from "@/utils/getStoragePath";
-
-async function uploadImage(file: File, fileName: string) {
-  try {
-    const { data: uploadData, error: uploadError } = await supabase.storage
-      .from("products")
-      .upload(fileName, file);
-
-    if (uploadError) {
-      console.log("ERROR:", uploadError.message);
-      return { success: false, error: uploadError.message };
-    }
-
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from("products").getPublicUrl(uploadData.path);
-
-    return { success: true, publicUrl };
-  } catch (error) {
-    return { success: false, error: (error as Error).message };
-  }
-}
+import { removeImage, uploadImage } from "@/utils/uploadImage";
 
 type Status = string | null | undefined;
 
@@ -64,6 +44,51 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
     product ? product.image : null,
   );
   const [status, setStatus] = useState<Status>(null);
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>(
+    [],
+  );
+  const [categoriesLoading, setCategoriesLoading] = useState<boolean>(true);
+  const [categoriesError, setCategoriesError] = useState<string | null>(null);
+
+  const fetchCategories = async () => {
+    const res = await getAllCategories();
+
+    if (res.error) {
+      setCategoriesError(res.error.message || "Failed to load categories.");
+      setCategories([]);
+    } else {
+      setCategoriesError(null);
+      setCategories(res.data ?? []);
+    }
+    setCategoriesLoading(false);
+  };
+
+  const handleRetryCategories = () => {
+    setCategoriesLoading(true);
+    setCategoriesError(null);
+    void fetchCategories();
+  };
+
+  useEffect(() => {
+    let active = true;
+
+    getAllCategories().then((res) => {
+      if (!active) return;
+
+      if (res.error) {
+        setCategoriesError(res.error.message || "Failed to load categories.");
+        setCategories([]);
+      } else {
+        setCategoriesError(null);
+        setCategories(res.data ?? []);
+      }
+      setCategoriesLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const {
     register,
@@ -87,7 +112,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
         }
       : {},
   });
-
+console.log(product?.category)
   const onFileUploadChange = (event: ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
 
@@ -122,9 +147,14 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
 
     setLoading(true);
 
+    const { category, ...restProductData } = productData;
+
     const { error: addError } =
       mode === "add"
-        ? await addProduct({ ...productData }, imageUrl)
+        ? await addProduct(
+            { ...restProductData, category_id: category },
+            imageUrl,
+          )
         : { error: undefined };
 
     const { error: editError } =
@@ -134,7 +164,9 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
 
     if (addError && mode === "add") {
       console.error("Error adding product:", addError);
-      await supabase.storage.from("products").remove([String(fileName)]);
+      if (fileName) {
+        await removeImage([String(fileName)], "products");
+      }
       setLoading(false);
       setStatus("Error adding product.");
       return;
@@ -147,7 +179,7 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
     if (editError && mode === "edit") {
       console.error("Error adding product:", addError);
       if (fileName) {
-        await supabase.storage.from("products").remove([String(fileName)]);
+        await removeImage([String(fileName)], "products");
       }
 
       setStatus("Error updating product.");
@@ -157,10 +189,8 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
       // Database update succeeded. Now delete the old image.
       const oldImagePath = getStoragePath(String(product?.image));
 
-      console.log("oldImagePath", oldImagePath);
-
       try {
-        await supabase.storage.from("products").remove([oldImagePath]);
+        await removeImage([oldImagePath], "products");
       } catch (err) {
         console.error("Error deleting old image:", err);
         setLoading(false);
@@ -184,7 +214,14 @@ export function ProductForm({ mode, product, id }: ProductFormProp) {
           className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-6"
         >
           <div className="lg:col-span-2 space-y-6 order-1 lg:order-none">
-            <BasicInformation errors={errors} register={register} />
+            <BasicInformation
+              errors={errors}
+              register={register}
+              categories={categories}
+              categoriesLoading={categoriesLoading}
+              categoriesError={categoriesError}
+              onRetryCategories={handleRetryCategories}
+            />
             <ProductMedia
               errors={errors}
               imageRegister={imageRegister}

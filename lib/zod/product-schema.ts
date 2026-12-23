@@ -51,7 +51,7 @@ export const productEditSchema = z
     stock: z.coerce
       .number()
       .int("Available stock must be a whole number.")
-      .min(1, "stock number is required.")
+      .min(0, "stock number is required.")
       .nonnegative("Available stock cannot be negative."),
     published: checkbox,
     featured: checkbox,
@@ -105,7 +105,7 @@ export const productEditSchema = z
       .number()
       .nonnegative("Available stock cannot be negative.")
       .int("Available stock must be a whole number.")
-      .min(1, "stock number is required."),
+      .min(0, "stock number is required."),
     published: checkbox,
     featured: checkbox,
   })
@@ -156,7 +156,7 @@ export const productEditSchema = z
     stock: z.coerce
       .number()
       .int("Available stock must be a whole number.")
-      .min(1, "stock number is required.")
+      .min(0, "stock number is required.")
       .nonnegative("Available stock cannot be negative."),
     published: checkbox,
     featured: checkbox,
