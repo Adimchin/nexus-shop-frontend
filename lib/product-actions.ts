@@ -1,18 +1,21 @@
 'use server'
-import { addProductService, deleteProductService, updateProductService } from '@/services/nexushopServices';
+import { cookies } from 'next/headers';
+import { addProductService, deleteProductService, updateProductService } from '@/services/nexushop/productServices';
+import { revalidatePath } from 'next/cache';
 
 export async function addProduct(productData: {
   name: string;
   description: string;
-  category: string;
+  category_id: string;
   price: number;
   stock: number;
   published: boolean;
   featured: boolean;
   discountedPrice?: number | undefined;
 }, image: string | undefined){
-console.log('sending product');
- const { error, data} = await addProductService({...productData, image: image});
+
+ const token = (await cookies()).get("jwt")?.value;
+ const { error, data} = await addProductService({...productData, image: image}, token);
 
  if (error){
   return {error: error}
@@ -23,13 +26,14 @@ console.log('sending product');
 }
 
 export async function deleteProduct(productId: string){
- const { error, data} = await deleteProductService(productId);
+ const token = (await cookies()).get("jwt")?.value;
+ const { error, data, message} = await deleteProductService(productId, token);
 
  if (error){
   return {error: error}
  }
 
- return { data: data}
+ return { data, message}
 }
 
 export async function updateProduct(productData: {
@@ -43,13 +47,16 @@ export async function updateProduct(productData: {
   featured: boolean;
   discountedPrice?: number | undefined;
 }, id: string | undefined){
-console.log('updating product', id);
- const { error, data} = await updateProductService(productData, id);
+
+ const token = (await cookies()).get("jwt")?.value;
+ const { error, data} = await updateProductService(productData, id, token);
 
  if (error){
   return {error: error}
  }
 
+ revalidatePath('/admin/dashboard');
+ revalidatePath('/admin/products'); 
  return { data: data}
 
 }
