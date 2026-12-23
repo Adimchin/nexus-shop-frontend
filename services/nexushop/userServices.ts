@@ -10,7 +10,6 @@ const getUserService = async (token: string) => {
  
     const parsedRes = await res.json();
 
-    console.log(parsedRes);
     return parsedRes;
   } catch (err) {
     if (err instanceof Error) {
