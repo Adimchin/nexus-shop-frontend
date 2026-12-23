@@ -13,7 +13,7 @@ export default function LoadingSpinner({
       className="flex absolute inset-0 items-center justify-center"
     >
       <div
-        className={`h-${size} w-${size} animate-spin rounded-full border-4 border-gray-200 border-t-blue-600`}
+        className={`h-${size} w-${size ?? 10} animate-spin rounded-full border-4 border-gray-200 border-t-blue-600`}
       />
     </div>
   );
