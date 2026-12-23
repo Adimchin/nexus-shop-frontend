@@ -1,6 +1,8 @@
 "use client";
-import { SignUpHeader } from "@/components/admin/signup/signUpHeader";
-import { SignUpForm } from "@/components/admin/signup/signUpForm";
+import { SignUpHeader } from "@/components/auth/signup/signUpHeader";
+import { SignUpForm } from "@/components/auth/signup/signUpForm";
+import  Link from "next/link"
+import { AuthFooter } from "@/components/auth/AuthFooter";
 
 export default function SignupPage() {
   return (
@@ -41,35 +43,19 @@ export default function SignupPage() {
             <div className="mt-8 pt-6 border-t border-slate-100 text-center">
               <p className="text-sm text-slate-600">
                 Already have an account?
-                <a
+                <Link
+                  href="/auth/login"
                   className="font-semibold text-indigo-600 hover:text-indigo-700 ml-1 transition-colors"
-                  href="#"
                 >
                   Sign in
-                </a>
+                </Link>
               </p>
             </div>
           </div>
         </div>
       </main>
       {/* Footer */}
-      <footer className="w-full py-6 px-4 text-center text-slate-500 text-xs">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
-          <p>© 2025 Inventory Pro Inc. All rights reserved.</p>
-          <span className="hidden sm:inline opacity-40">•</span>
-          <div className="flex items-center gap-4">
-            <a className="hover:text-slate-800 transition-colors" href="#">
-              Privacy Policy
-            </a>
-            <a className="hover:text-slate-800 transition-colors" href="#">
-              Terms of Service
-            </a>
-            <a className="hover:text-slate-800 transition-colors" href="#">
-              Help Center
-            </a>
-          </div>
-        </div>
-      </footer>
+      <AuthFooter />
     </>
   );
 }
