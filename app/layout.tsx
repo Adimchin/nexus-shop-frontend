@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Inventory Management System",
-  description: "An inventory management system built with Next.js 13, TypeScript, and Tailwind CSS.",
+  title: "NexusShop | Modern Electronics & Tech Store",
+  description:
+    "Precision-engineered audio, wearables, laptops, and everyday tech accessories.",
 };
 
 export default function RootLayout({
