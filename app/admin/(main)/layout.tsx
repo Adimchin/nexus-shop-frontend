@@ -3,6 +3,7 @@ import { Header } from "@/components/admin/Header";
 import { SideNav } from "@/components/admin/SideNav";
 import { verifyAdminService } from "@/services/nexushop/authServices";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
 export default async function MainLayout({
   children,
@@ -12,10 +13,8 @@ export default async function MainLayout({
   const token = (await cookies()).get("jwt")?.value;
   const { error } = await verifyAdminService(token);
 
-  console.log(token);
-
   if (error) {
-    throw new Error(error.message);
+    redirect("/auth/login");
   }
 
   return (
