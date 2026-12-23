@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexus Shop — Frontend
 
-## Getting Started
+Storefront and admin dashboard for **Nexus Shop**, a full-stack e-commerce app with inventory management. This repo is the Next.js frontend; the API lives in [nexus-shop-backend](https://github.com/Adimchin/nexus-shop-backend).
 
-First, run the development server:
+## Features
+
+- Storefront homepage with live categories, featured products and new arrivals from the API
+- Auth flow: sign up, email verification, login/logout
+- Admin dashboard (protected): product inventory with filtering, pagination, add/edit/delete, category management, and dashboard stats
+- Product images stored in Supabase Storage
+- Forms with React Hook Form + Zod validation
+
+## How auth works
+
+The backend issues a JWT on login. A Next.js server action stores it in an **httpOnly cookie** (secure in production), and server components/actions read that cookie and send the token to the backend as a `Bearer` header. Logout is handled here by clearing the cookie — the backend has no logout endpoint by design.
+
+## Tech stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4
+- React Hook Form + Zod
+- Supabase (image storage)
+
+## Getting started
+
+You need the [backend](https://github.com/Adimchin/nexus-shop-backend) running first (default http://localhost:5001).
 
 ```bash
+git clone https://github.com/Adimchin/nexus-shop-frontend.git
+cd nexus-shop-frontend
+npm install
+cp .env.example .env.local   # fill in the values below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | In production | Backend base URL, no trailing slash. Defaults to `http://localhost:5001` |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL (product images) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Supabase publishable/anon key |
 
-## Learn More
+`NODE_ENV` is set automatically by Next.js — do not add it to `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+app/          Routes: (main) storefront, admin/ dashboard, auth/ login-signup-verify
+api/          Backend base URL config
+services/     API calls to the Nexus Shop backend
+lib/          Server actions (auth, products, categories), Supabase client, Zod schemas
+components/   Shared UI components
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy the backend first and note its public URL, then:
+
+1. Import this repo into Vercel (or any Next.js host)
+2. Set `NEXT_PUBLIC_API_URL` to the deployed backend URL, plus the two Supabase variables
+3. On the backend, set `CLIENT_URL` to this frontend's deployed URL so CORS allows it
+4. Deploy — the login cookie automatically becomes `secure` in production
+
+## Status / roadmap
+
+- [x] Storefront, auth with email verification, admin inventory + categories
+- [ ] Cart and checkout (in progress)
+- [ ] Orders
+
+## Author
+
+Built by [Clifford (Adimchin)](https://github.com/Adimchin).
