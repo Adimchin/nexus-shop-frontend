@@ -1,5 +1,5 @@
 "use client";
-import { signUpSchema } from "@/lib/zod/admin-auth-schemas";
+import { signUpSchema } from "@/lib/zod/auth-schemas";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SignUpBasicDetails } from "@/components/auth/signup/signUpBasicDetails";
