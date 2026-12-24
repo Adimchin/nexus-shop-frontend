@@ -47,7 +47,7 @@ export default async function VerifyEmailPageMain({searchParams}: {searchParams:
                 Verify your email
               </h1>
               <p className="text-sm text-slate-500 leading-relaxed mb-8">
-                We&rsquo;ve sent a 6-digit verification code to {params.email && (
+                We&rsquo;ve sent a 7-digit verification code to {params.email && (
                   <span className="font-medium text-slate-700">
                     {params.email}
                   </span>
@@ -95,7 +95,7 @@ export default async function VerifyEmailPageMain({searchParams}: {searchParams:
                 strokeLinejoin="round"
               ></path>
             </svg>
-            <span>SOC-2 Certified • 256-bit Encryption</span>
+            <span>Secure verification</span>
           </div>
         </div>
       </main>

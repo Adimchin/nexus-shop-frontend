@@ -34,8 +34,11 @@ export default function SignupPage() {
                 </svg>
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                Create your admin account
+                Create your NexusShop account
               </h1>
+              <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Join NexusShop to shop tech essentials and manage your account.
+              </p>
             </div>
             {/* Sign Up Form */}
             <SignUpForm />
