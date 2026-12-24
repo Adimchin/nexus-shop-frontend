@@ -7,6 +7,7 @@ import { HomeProducts } from "@/components/main/home-page/HomeProducts";
 import { ShieldCheck, Lock, Truck, Headphones } from "lucide-react";
 import { Suspense } from "react";
 import { CategoriesSkeleton } from "@/components/main/home-page/CategoriesSkeleton";
+import { HomeProductsSkeleton } from "@/components/main/home-page/HomeProductsSkeleton";
 import { getUserService } from "@/services/nexushop/userServices";
 import { cookies } from "next/headers";
 import PromotionalBanner from "@/components/main/home-page/PromotionalBanner";
@@ -34,17 +35,15 @@ const benefits = [
   },
 ];
 
-export default async function HomePage() {
+async function HeaderWithUser() {
   const cookieStore = await cookies();
-
   const jwtCookie = cookieStore.get("jwt");
 
-  let parsedRes;
   let data;
   let error;
 
   if (jwtCookie) {
-    parsedRes = await getUserService(String(jwtCookie?.value));
+    const parsedRes = await getUserService(String(jwtCookie?.value));
     data = parsedRes.data;
     error = parsedRes.error;
   }
@@ -53,10 +52,15 @@ export default async function HomePage() {
     console.log("Getting user error", error);
   }
 
+  return <MainHeader user={data} />;
+}
+
+export default function HomePage() {
   return (
     <>
-    
-      <MainHeader user={data} />
+      <Suspense fallback={<MainHeader user={undefined} />}>
+        <HeaderWithUser />
+      </Suspense>
 
       <main className="bg-white">
         {/* 2. Hero Section */}
@@ -95,7 +99,9 @@ export default async function HomePage() {
               actionHref="#new-arrivals"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
-              <HomeProducts type="featured" />
+              <Suspense fallback={<HomeProductsSkeleton />}>
+                <HomeProducts type="featured" />
+              </Suspense>
             </div>
           </div>
         </section>
@@ -116,7 +122,9 @@ export default async function HomePage() {
             actionHref="#featured"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
-            <HomeProducts />
+            <Suspense fallback={<HomeProductsSkeleton />}>
+                <HomeProducts />
+              </Suspense>
           </div>
         </section>
 
