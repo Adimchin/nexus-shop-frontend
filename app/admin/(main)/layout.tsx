@@ -5,11 +5,7 @@ import { verifyAdminService } from "@/services/nexushop/authServices";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
-export default async function MainLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function AdminShell({ children }: { children: React.ReactNode }) {
   const token = (await cookies()).get("jwt")?.value;
   const { error } = await verifyAdminService(token);
 
@@ -21,9 +17,19 @@ export default async function MainLayout({
     <div>
       <Header />
       <SideNav />
-      <Suspense fallback={<div>Loading...</div>}>
-        {children}
-      </Suspense>
+      {children}
     </div>
+  );
+}
+
+export default function MainLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AdminShell>{children}</AdminShell>
+    </Suspense>
   );
 }
