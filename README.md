@@ -2,6 +2,9 @@
 
 Storefront and admin dashboard for **Nexus Shop**, a full-stack e-commerce app with inventory management. This repo is the Next.js frontend; the API lives in [nexus-shop-backend](https://github.com/Adimchin/nexus-shop-backend).
 
+**Live storefront:** https://nexus-shop-frontend.vercel.app/  
+**Live API:** https://nexus-shop-backend-production.up.railway.app
+
 ## Features
 
 - Storefront homepage with live categories, featured products and new arrivals from the API
@@ -66,12 +69,12 @@ components/   Shared UI components
 
 ## Deployment
 
-Deploy the backend first and note its public URL, then:
+Live deployment: frontend on **Vercel** (https://nexus-shop-frontend.vercel.app/), API on **Railway**, Postgres on **Neon**.
+
+To deploy your own copy, deploy the backend first and note its public URL, then:
 
 1. Import this repo into Vercel (or any Next.js host)
-2. Set `NEXT_PUBLIC_API_URL` to the deployed backend URL, plus the two Supabase variables
+2. Set `NEXT_PUBLIC_API_URL` to the deployed backend URL, plus the two Supabase variables — before the first deploy, since `NEXT_PUBLIC_` variables are baked in at build time
 3. On the backend, set `CLIENT_URL` to this frontend's deployed URL so CORS allows it
 4. Deploy — the login cookie automatically becomes `secure` in production
-
-
 
