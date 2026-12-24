@@ -73,12 +73,5 @@ Deploy the backend first and note its public URL, then:
 3. On the backend, set `CLIENT_URL` to this frontend's deployed URL so CORS allows it
 4. Deploy — the login cookie automatically becomes `secure` in production
 
-## Status / roadmap
 
-- [x] Storefront, auth with email verification, admin inventory + categories
-- [ ] Cart and checkout (in progress)
-- [ ] Orders
 
-## Author
-
-Built by [Clifford (Adimchin)](https://github.com/Adimchin).
