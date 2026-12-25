@@ -9,6 +9,7 @@ import { Suspense } from "react";
 import { CategoriesSkeleton } from "@/components/main/home-page/CategoriesSkeleton";
 import { HomeProductsSkeleton } from "@/components/main/home-page/HomeProductsSkeleton";
 import { getUserService } from "@/services/nexushop/userServices";
+import { verifyAdminService } from "@/services/nexushop/authServices";
 import { cookies } from "next/headers";
 import PromotionalBanner from "@/components/main/home-page/PromotionalBanner";
 
@@ -41,24 +42,29 @@ async function HeaderWithUser() {
 
   let data;
   let error;
+  let isAdmin = false;
 
   if (jwtCookie) {
-    const parsedRes = await getUserService(String(jwtCookie?.value));
+    const token = String(jwtCookie?.value);
+    const parsedRes = await getUserService(token);
     data = parsedRes.data;
     error = parsedRes.error;
+
+    const adminRes = await verifyAdminService(token);
+    isAdmin = !adminRes.error;
   }
 
   if (error) {
     console.log("Getting user error", error);
   }
 
-  return <MainHeader user={data} />;
+  return <MainHeader user={data} isAdmin={isAdmin} />;
 }
 
 export default function HomePage() {
   return (
     <>
-      <Suspense fallback={<MainHeader user={undefined} />}>
+      <Suspense fallback={<MainHeader user={undefined} isAdmin={false} />}>
         <HeaderWithUser />
       </Suspense>
 
