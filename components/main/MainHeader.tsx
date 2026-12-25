@@ -131,7 +131,7 @@ export function MainHeader({
               className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200 cursor-pointer relative group"
             >
               <UserRound size={18} />
-              <div className="hidden flex-col bg-white py-2 px-2 absolute top-11 right-0 group-hover:flex shadow-md rounded-lg border border-slate-200 min-w-44">
+              <div className="hidden flex-col bg-white py-2 px-2 absolute top-9 right-0 group-hover:flex shadow-md rounded-lg border border-slate-200 min-w-44">
                 {isAdmin && (
                   <Link
                     href="/admin/dashboard"
