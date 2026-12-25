@@ -157,34 +157,46 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Account call to action */}
-        <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20">
-          <div className="bg-slate-950 text-white rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
-                NexusShop account
+        {/* 8. Newsletter Section */}
+        <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-18">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+                Nexus Insider
               </p>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
-                Keep your tech shopping in one place
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-950">
+                Stay in the Loop
               </h2>
-              <p className="text-sm md:text-base text-slate-300 max-w-xl">
-                Create an account to sign in securely and continue shopping
-                across visits.
+              <p className="text-sm md:text-base text-slate-600 max-w-md">
+                Subscribe for early access to new hardware drops, exclusive
+                bundle pricing, and setup guides.
               </p>
             </div>
-            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
-              <a
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition-colors"
-                href="/auth/signup"
+            <div className="lg:col-span-6">
+              <form
+                className="flex flex-col sm:flex-row gap-3"
+                id="newsletter-form"
               >
-                Create account
-              </a>
-              <a
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white/5 border border-white/15 text-white text-sm font-medium hover:bg-white/10 transition-colors"
-                href="/auth/login"
+                <input
+                  aria-label="Email address"
+                  className="flex-1 px-4 py-3.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
+                  placeholder="Enter your email address"
+                  required
+                  type="email"
+                />
+                <button
+                  className="px-6 py-3.5 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-indigo-600 transition-colors duration-200 shrink-0"
+                  type="submit"
+                >
+                  Subscribe
+                </button>
+              </form>
+              <p
+                className="hidden text-xs font-medium text-indigo-600 mt-3"
+                id="newsletter-msg"
               >
-                Sign in
-              </a>
+                Thanks for subscribing! Check your inbox soon.
+              </p>
             </div>
           </div>
         </section>
