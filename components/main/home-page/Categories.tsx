@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { getCategoriesService } from "@/services/nexushop/productServices";
 
 type StorefrontCategory = {
@@ -33,12 +34,13 @@ export async function Categories() {
   return (
     <>
       {categoriesData.map((category, index) => {
-        const countLabel = `${category.category_total ?? 0} Products`;
+        const productCount = Number(category.category_total ?? 0);
+        const countLabel = `${productCount} ${productCount === 1 ? "Product" : "Products"}`;
 
         return index < 2 ? (
-          <a
+          <Link
             key={category.id}
-            href="#featured"
+            href={`/categories/${category.id}`}
             className="group col-span-2 lg:col-span-6 bg-slate-50 border border-slate-200/90 rounded-2xl p-5 md:p-6 flex items-center justify-between gap-5 hover:border-slate-300 hover:bg-white hover:shadow-md transition-all duration-200"
           >
             <div className="space-y-2 min-w-0">
@@ -54,7 +56,7 @@ export async function Categories() {
                 </p>
               )}
               <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                Explore department
+                Shop this department
                 <ArrowUpRight size={14} />
               </span>
             </div>
@@ -65,11 +67,11 @@ export async function Categories() {
                 src={category.img_url}
               />
             </div>
-          </a>
+          </Link>
         ) : (
-          <a
+          <Link
             key={category.id}
-            href="#featured"
+            href={`/categories/${category.id}`}
             className="group col-span-1 lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-300 hover:shadow-md transition-all duration-200"
           >
             <div className="w-full aspect-[4/3] rounded-xl bg-slate-100 overflow-hidden mb-3.5">
@@ -91,7 +93,7 @@ export async function Categories() {
                 className="text-slate-400 group-hover:text-indigo-600 shrink-0 mt-0.5 transition-colors"
               />
             </div>
-          </a>
+          </Link>
         );
       })}
     </>
