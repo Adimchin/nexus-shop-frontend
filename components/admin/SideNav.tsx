@@ -1,11 +1,13 @@
-import { LayoutDashboard } from "lucide-react";
+import { LayoutDashboard, UserRound } from "lucide-react";
 import { PackageSearch } from "lucide-react";
 import { ChartBarStacked } from "lucide-react";
 import { Settings } from "lucide-react";
 import { Image } from "lucide-react";
 import Link from "next/link";
 
-export function SideNav() {
+export function SideNav({user}: {user: {
+  name: string
+}}) {
   return (
     <nav className="fixed top-0 left-0 h-screen border-r-2 border-[#EEF0FF]/80 w-[220px] z-10 bg-slate-50 hidden py-6 px-4 sm:flex flex-col">
       <div className="flex flex-col grow">
@@ -38,9 +40,9 @@ export function SideNav() {
           </Link>
           <div className="h-px bg-[#6F778E]/20 mb-5"></div>
           <div className="flex items-center gap-4">
-            <Image />
+            <UserRound size={22}/>
             <p className="flex flex-col">
-              <span className="text-black text-sm">Jane Doe</span>
+              <span className="text-black text-sm capitalize">{user.name}</span>
               <span className="text-sm text-[#6F778E]/80 font-semibold">System Admin</span>
             </p>
           </div>
