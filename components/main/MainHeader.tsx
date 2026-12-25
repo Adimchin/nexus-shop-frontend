@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Zap,
   ShoppingCart,
@@ -21,14 +21,9 @@ const navLinks = [
   { label: "Deals", href: "/#deals" },
 ];
 
-function SearchForm({ mobile = false }: { mobile?: boolean }) {
+function SearchBox({ mobile = false }: { mobile?: boolean }) {
   return (
-    <form
-      action="/#featured"
-      className={mobile ? "relative" : "relative hidden w-56 lg:block xl:w-72"}
-      method="get"
-      role="search"
-    >
+    <div className={mobile ? "relative" : "relative hidden w-56 lg:block xl:w-72"}>
       <Search
         size={16}
         className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
@@ -36,11 +31,10 @@ function SearchForm({ mobile = false }: { mobile?: boolean }) {
       <input
         aria-label="Search for products"
         className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
-        name="search"
         placeholder="Search gear, audio, laptops..."
         type="search"
       />
-    </form>
+    </div>
   );
 }
 
@@ -56,29 +50,7 @@ export function MainHeader({
     | undefined;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
   const router = useRouter();
-
-  useEffect(() => {
-    const readCount = () => {
-      try {
-        const cart = JSON.parse(localStorage.getItem("nexusshop-cart") ?? "[]");
-        setCartCount(Array.isArray(cart) ? cart.length : 0);
-      } catch {
-        setCartCount(0);
-      }
-    };
-
-    const handleCartUpdate = (event: Event) => {
-      setCartCount((event as CustomEvent<number>).detail ?? 0);
-    };
-
-    readCount();
-    window.addEventListener("nexusshop-cart-updated", handleCartUpdate);
-    return () =>
-      window.removeEventListener("nexusshop-cart-updated", handleCartUpdate);
-  }, []);
 
   const logoutHandler = async () => {
     const { error } = await logout();
@@ -86,7 +58,6 @@ export function MainHeader({
       alert("could not log out at this moment");
       return;
     }
-    setAccountMenuOpen(false);
     router.push("/auth/login");
     router.refresh();
   };
@@ -127,48 +98,29 @@ export function MainHeader({
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2.5">
-          <SearchForm />
+          <SearchBox />
 
-          <a
-            aria-label={`Shopping cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+          <button
+            aria-label="Shopping Cart"
             className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-            href="/#featured"
+            type="button"
           >
             <ShoppingCart size={18} />
-            {cartCount > 0 && (
-              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-semibold leading-none text-white">
-                {cartCount}
-              </span>
-            )}
-          </a>
+          </button>
 
           {user ? (
-            <div className="relative">
-              <button
-                aria-expanded={accountMenuOpen}
-                aria-label="Account menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                onClick={() => setAccountMenuOpen((open) => !open)}
-                type="button"
+            <div
+              aria-label="Account"
+              className="group relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950"
+            >
+              <UserRound size={18} />
+              <div
+                className="absolute -bottom-11 right-0 hidden items-center gap-3 bg-white px-3 py-3 shadow-md group-hover:flex"
+                onClick={logoutHandler}
               >
-                <UserRound size={18} />
-              </button>
-              {accountMenuOpen && (
-                <div className="absolute right-0 top-11 w-56 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
-                  <p className="truncate text-sm font-semibold text-slate-950">
-                    {user.name}
-                  </p>
-                  <p className="truncate text-xs text-slate-500">{user.email}</p>
-                  <button
-                    className="mt-3 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                    onClick={logoutHandler}
-                    type="button"
-                  >
-                    <LogOut size={16} />
-                    Logout
-                  </button>
-                </div>
-              )}
+                <LogOut size={16} />
+                <span className="text-sm">Logout</span>
+              </div>
             </div>
           ) : (
             <>
@@ -191,7 +143,7 @@ export function MainHeader({
 
       {mobileMenuOpen && (
         <div className="space-y-4 border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <SearchForm mobile />
+          <SearchBox mobile />
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a

@@ -56,52 +56,7 @@ async function HeaderWithUser() {
 }
 
 
-async function FeaturedSection({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; categoryName?: string; search?: string }>;
-}) {
-  const { category, categoryName, search } = await searchParams;
-  const isFiltered = Boolean(category || search);
-
-  return (
-    <section
-      className="scroll-mt-20 border-y border-slate-200/80 bg-slate-50/80 py-14 md:py-20"
-      id="featured"
-    >
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <HomeSectionHeader
-          actionHref={isFiltered ? "/#featured" : "#new-arrivals"}
-          actionLabel={isFiltered ? "Clear filter" : "See latest products"}
-          description={
-            search
-              ? `Products matching "${search}"`
-              : category
-                ? `Showing products in ${categoryName ?? "this department"}`
-                : "Handpicked essentials engineered for performance and reliability"
-          }
-          eyebrow={isFiltered ? "Shop" : "Flagship Picks"}
-          title={
-            search
-              ? "Search Results"
-              : category
-                ? (categoryName ?? "Shop by Category")
-                : "Featured Products"
-          }
-        />
-        <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-          <HomeProducts category={category} search={search} type="featured" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export default function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; categoryName?: string; search?: string }>;
-}) {
+export default function HomePage() {
   return (
     <>
       <Suspense fallback={<MainHeader user={undefined} />}>
@@ -131,18 +86,26 @@ export default function HomePage({
           </div>
         </section>
 
-        {/* 4. Featured / filtered products */}
-        <Suspense
-          fallback={
-            <section className="border-y border-slate-200/80 bg-slate-50/80 py-14 md:py-20">
-              <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:gap-5 md:px-8 lg:grid-cols-4 lg:gap-6">
-                <HomeProductsSkeleton />
-              </div>
-            </section>
-          }
+        {/* 4. Featured Products */}
+        <section
+          className="scroll-mt-20 border-y border-slate-200/80 bg-slate-50/80 py-14 md:py-20"
+          id="featured"
         >
-          <FeaturedSection searchParams={searchParams} />
-        </Suspense>
+          <div className="mx-auto max-w-7xl px-4 md:px-8">
+            <HomeSectionHeader
+              actionHref="#new-arrivals"
+              actionLabel="See latest products"
+              description="Handpicked essentials engineered for performance and reliability"
+              eyebrow="Flagship Picks"
+              title="Featured Products"
+            />
+            <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+              <Suspense fallback={<HomeProductsSkeleton />}>
+                <HomeProducts type="featured" />
+              </Suspense>
+            </div>
+          </div>
+        </section>
 
         {/* 5. Promotional Banner */}
         <PromotionalBanner />
