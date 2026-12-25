@@ -15,23 +15,23 @@ import PromotionalBanner from "@/components/main/home-page/PromotionalBanner";
 const benefits = [
   {
     icon: ShieldCheck,
-    title: "Verified Hardware",
-    description: "100% authentic electronics tested for daily durability.",
+    title: "Curated Tech",
+    description: "Audio, wearables, laptops, and accessories selected for everyday setups.",
   },
   {
     icon: Lock,
-    title: "Secure Checkout",
-    description: "Encrypted payments with trusted local and global gateways.",
+    title: "Secure Sign-in",
+    description: "Your account is protected with verified email sign-in.",
   },
   {
     icon: Truck,
-    title: "Tracked Delivery",
-    description: "Fast, insured nationwide shipping straight to your door.",
+    title: "Clear Pricing",
+    description: "See the current price and any discount before you add an item.",
   },
   {
     icon: Headphones,
-    title: "Specialist Support",
-    description: "Dedicated tech specialists ready to help 7 days a week.",
+    title: "Built for Your Setup",
+    description: "Shop by department to find gear that fits how you work and play.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function HomePage() {
 
         {/* 3. Category Section ("Shop by Category") */}
         <section
-          className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20"
+          className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 py-14 md:py-20"
           id="categories"
         >
           <HomeSectionHeader
@@ -76,7 +76,7 @@ export default function HomePage() {
             title="Shop by Category"
             description="Find the exact hardware and accessories tailored to your setup"
             actionLabel="All departments"
-            actionHref="#featured"
+            actionHref="/categories"
           />
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-4 md:gap-5">
             <Suspense fallback={<CategoriesSkeleton />}>
@@ -87,7 +87,7 @@ export default function HomePage() {
 
         {/* 4. Featured Products ("Featured Products") */}
         <section
-          className="bg-slate-50/80 border-y border-slate-200/80 py-14 md:py-20"
+          className="scroll-mt-20 bg-slate-50/80 border-y border-slate-200/80 py-14 md:py-20"
           id="featured"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-8">
@@ -96,9 +96,9 @@ export default function HomePage() {
               title="Featured Products"
               description="Handpicked essentials engineered for performance and reliability"
               actionLabel="View all products"
-              actionHref="#new-arrivals"
+              actionHref="/shop"
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
               <Suspense fallback={<HomeProductsSkeleton />}>
                 <HomeProducts type="featured" />
               </Suspense>
@@ -111,17 +111,17 @@ export default function HomePage() {
 
         {/* 6. New Arrivals ("Just Arrived") */}
         <section
-          className="max-w-7xl mx-auto px-4 md:px-8 pb-16 md:pb-20"
+          className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 pb-16 md:pb-20"
           id="new-arrivals"
         >
           <HomeSectionHeader
             eyebrow="Latest Drops"
             title="Just Arrived"
             description="Freshly stocked gear ready to ship"
-            actionLabel="Shop featured"
-            actionHref="#featured"
+            actionLabel="Shop all products"
+            actionHref="/shop"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
             <Suspense fallback={<HomeProductsSkeleton />}>
                 <HomeProducts />
               </Suspense>
@@ -157,46 +157,34 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Newsletter Section */}
-        <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-18">
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                Nexus Insider
+        {/* 8. Account call to action */}
+        <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20">
+          <div className="bg-slate-950 text-white rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
+                NexusShop account
               </p>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-950">
-                Stay in the Loop
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+                Keep your tech shopping in one place
               </h2>
-              <p className="text-sm md:text-base text-slate-600 max-w-md">
-                Subscribe for early access to new hardware drops, exclusive
-                bundle pricing, and setup guides.
+              <p className="text-sm md:text-base text-slate-300 max-w-xl">
+                Create an account to sign in securely and continue shopping
+                across visits.
               </p>
             </div>
-            <div className="lg:col-span-6">
-              <form
-                className="flex flex-col sm:flex-row gap-3"
-                id="newsletter-form"
+            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+              <a
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition-colors"
+                href="/auth/signup"
               >
-                <input
-                  aria-label="Email address"
-                  className="flex-1 px-4 py-3.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
-                  placeholder="Enter your email address"
-                  required
-                  type="email"
-                />
-                <button
-                  className="px-6 py-3.5 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-indigo-600 transition-colors duration-200 shrink-0"
-                  type="submit"
-                >
-                  Subscribe
-                </button>
-              </form>
-              <p
-                className="hidden text-xs font-medium text-indigo-600 mt-3"
-                id="newsletter-msg"
+                Create account
+              </a>
+              <a
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white/5 border border-white/15 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                href="/auth/login"
               >
-                Thanks for subscribing! Check your inbox soon.
-              </p>
+                Sign in
+              </a>
             </div>
           </div>
         </section>

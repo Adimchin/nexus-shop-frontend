@@ -1,4 +1,5 @@
-import { Zap, Camera, Share2, Mail } from "lucide-react";
+import { Zap } from "lucide-react";
+import Link from "next/link";
 
 export function MainFooter() {
   return (
@@ -7,14 +8,14 @@ export function MainFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
           {/* Brand Column */}
           <div className="space-y-4">
-            <a className="inline-flex items-center gap-2.5" href="#">
+            <Link className="inline-flex items-center gap-2.5" href="/">
               <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white">
                 <Zap size={17} />
               </span>
               <span className="text-lg font-bold text-white tracking-tight">
                 NexusShop
               </span>
-            </a>
+            </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
               Your trusted destination for modern consumer electronics, studio
               audio, smart wearables, and everyday tech accessories.
@@ -30,7 +31,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/"
                 >
                   Home
                 </a>
@@ -38,7 +39,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#featured"
+                  href="/shop"
                 >
                   Shop
                 </a>
@@ -46,7 +47,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#categories"
+                  href="/categories"
                 >
                   Categories
                 </a>
@@ -54,7 +55,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#deals"
+                  href="/deals"
                 >
                   Deals
                 </a>
@@ -71,7 +72,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/help"
                 >
                   Help Center
                 </a>
@@ -79,7 +80,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/track-order"
                 >
                   Track Your Order
                 </a>
@@ -87,7 +88,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/returns"
                 >
                   Returns &amp; Warranty
                 </a>
@@ -95,7 +96,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/contact"
                 >
                   Contact Us
                 </a>
@@ -112,7 +113,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/shipping"
                 >
                   Shipping &amp; Delivery
                 </a>
@@ -120,7 +121,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/payment-methods"
                 >
                   Payment Methods
                 </a>
@@ -128,7 +129,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/privacy"
                 >
                   Privacy Policy
                 </a>
@@ -136,7 +137,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/terms"
                 >
                   Terms of Service
                 </a>
@@ -150,29 +151,6 @@ export function MainFooter() {
           <p className="text-sm text-slate-500">
             © 2026 NexusShop. All rights reserved.
           </p>
-          <div className="flex items-center gap-2.5">
-            <a
-              aria-label="Instagram"
-              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors duration-200"
-              href="#"
-            >
-              <Camera size={16} />
-            </a>
-            <a
-              aria-label="Share"
-              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors duration-200"
-              href="#"
-            >
-              <Share2 size={16} />
-            </a>
-            <a
-              aria-label="Email"
-              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors duration-200"
-              href="#"
-            >
-              <Mail size={16} />
-            </a>
-          </div>
         </div>
       </div>
     </footer>
