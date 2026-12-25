@@ -1,4 +1,3 @@
-import { register } from "module";
 import z from "zod"
 
 const signUpSchema = z.object({

@@ -20,7 +20,7 @@ export function SignUpHeader() {
           </svg>
         </div>
         <span className="text-xl font-semibold text-slate-900 tracking-tight">
-          Inventory Pro
+          NexusShop
         </span>
       </div>
       <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium">

@@ -38,7 +38,7 @@ export default function LoginInPage() {
                 Welcome back
               </h1>
               <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                Sign in to access your inventory management console
+                Sign in to continue shopping and manage your account
               </p>
             </div>
             {/* Login Form*/}
@@ -72,7 +72,7 @@ export default function LoginInPage() {
                   strokeLinejoin="round"
                 ></path>
               </svg>
-              SOC2 Type II Certified
+              Secure sign-in
             </span>
             <span className="flex items-center gap-1.5">
               <svg
@@ -88,7 +88,7 @@ export default function LoginInPage() {
                   strokeLinejoin="round"
                 ></path>
               </svg>
-              256-bit TLS Encryption
+              Encrypted connection
             </span>
           </div>
         </div>

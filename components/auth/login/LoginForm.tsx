@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema } from "@/lib/zod/admin-auth-schemas";
+import { loginSchema } from "@/lib/zod/auth-schemas";
 import { login } from "@/lib/authActions";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
