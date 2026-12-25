@@ -16,10 +16,10 @@ import { logout } from "@/lib/authActions";
 import { useRouter } from "next/navigation";
 
 const navLinks = [
-  { label: "Home", href: "#", active: true },
-  { label: "Shop", href: "#featured", active: false },
-  { label: "Categories", href: "#categories", active: false },
-  { label: "Deals", href: "#deals", active: false },
+  { label: "Home", href: "/", active: true },
+  { label: "Shop", href: "/shop", active: false },
+  { label: "Categories", href: "/categories", active: false },
+  { label: "Deals", href: "/deals", active: false },
 ];
 
 
@@ -61,14 +61,14 @@ export function MainHeader({
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <a className="flex items-center gap-2.5 shrink-0" href="#">
+          <Link className="flex items-center gap-2.5 shrink-0" href="/">
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-950 text-white shadow-sm">
               <Zap size={17} className="text-indigo-400" />
             </span>
             <span className="text-xl font-bold text-slate-950 tracking-tight">
               NexusShop
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Center: Desktop Navigation Links */}
@@ -77,7 +77,7 @@ export function MainHeader({
           className="hidden md:flex items-center gap-1"
         >
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               className={
                 link.active
@@ -87,66 +87,68 @@ export function MainHeader({
               href={link.href}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Right: Search Bar & Trailing Icon Actions */}
-        {user ? (
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <div className="hidden lg:flex items-center relative w-64 xl:w-72">
-              <Search
-                size={16}
-                className="absolute left-3.5 text-slate-400 pointer-events-none"
-              />
-              <input
-                aria-label="Search for products"
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-all duration-200"
-                placeholder="Search gear, audio, laptops..."
-                type="search"
-              />
-            </div>
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="hidden lg:flex items-center relative w-56 xl:w-72">
+            <Search
+              size={16}
+              className="absolute left-3.5 text-slate-400 pointer-events-none"
+            />
+            <input
+              aria-label="Search for products"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-all duration-200"
+              placeholder="Search gear, audio, laptops..."
+              type="search"
+            />
+          </div>
+
+          <Link
+            aria-label="Wishlist"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
+            href="/wishlist"
+          >
+            <Heart size={18} />
+          </Link>
+          <Link
+            aria-label="Shopping Cart"
+            className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
+            href="/cart"
+          >
+            <ShoppingCart size={18} />
+          </Link>
+
+          {user ? (
             <div
               aria-label="Account"
               className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200 cursor-pointer relative group"
-              
             >
               <UserRound size={18} />
-              <div className="hidden items-center gap-3 bg-white py-3 px-3 absolute -bottom-11 left-0 group-hover:flex" onClick={logoutHandler}>
+              <div className="hidden items-center gap-3 bg-white py-3 px-3 absolute -bottom-11 right-0 group-hover:flex shadow-md" onClick={logoutHandler}>
                 <LogOut size={16}/>
                 <span className="text-sm">Logout</span>
               </div>
             </div>
-            <button
-              aria-label="Wishlist"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
-              type="button"
-            >
-              <Heart size={18} />
-            </button>
-            <button
-              aria-label="Shopping Cart"
-              className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
-              type="button"
-            >
-              <ShoppingCart size={18} />
-              <span
-                className="absolute top-0.5 right-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-semibold flex items-center justify-center leading-none"
-                id="cart-count"
+          ) : (
+            <>
+              <Link
+                className="hidden sm:block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                href="/auth/login"
               >
-                2
-              </span>
-            </button>
-          </div>
-        ) : (
-          <Link href={"/auth/login"}>
-            <div className="flex gap-1.5 sm:gap-2.5">
-              <span className="bg-blue-600 text-white font-semibold text-sm px-3 py-2 rounded-md">
-                Login / Signup
-              </span>
-            </div>
-          </Link>
-        )}
+                Sign in
+              </Link>
+              <Link
+                className="bg-indigo-600 text-white font-semibold text-sm px-3 py-2 rounded-lg hover:bg-indigo-500 transition-colors"
+                href="/auth/signup"
+              >
+                Create account
+              </Link>
+            </>
+          )}
+        </div>
       </div>
 
       {/* Mobile Search & Drawer Menu */}
@@ -169,7 +171,7 @@ export function MainHeader({
           </div>
           <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 onClick={() => setMobileMenuOpen(false)}
                 className={
@@ -180,7 +182,7 @@ export function MainHeader({
                 href={link.href}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

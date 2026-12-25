@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function PromotionalBanner() {
   return (
     <section
-      className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-16"
+      className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 py-14 md:py-16"
       id="deals"
     >
       <div className="relative bg-slate-950 text-white rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
@@ -14,23 +15,23 @@ export default function PromotionalBanner() {
         <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 p-8 md:p-12 lg:p-14 space-y-5">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-xs font-semibold">
-              Limited-Time Bundle Savings
+              Selected Deals
             </span>
             <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-white leading-tight">
               Great Tech. Better Deals.
             </h2>
             <p className="text-base text-slate-300 max-w-lg leading-relaxed">
-              Save up to 20% on curated desk bundles, wireless audio, and fast
-              GaN charging kits while seasonal stock lasts.
+              Look for discount badges on selected audio, wearables, charging
+              gear, and workspace essentials.
             </p>
             <div className="pt-2">
-              <a
+              <Link
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition-colors duration-200"
-                href="#new-arrivals"
+                href="/deals"
               >
                 Explore Deals
                 <ArrowRight size={17} />
-              </a>
+              </Link>
             </div>
           </div>
           <div className="lg:col-span-5 h-64 sm:h-80 lg:h-full min-h-72">
