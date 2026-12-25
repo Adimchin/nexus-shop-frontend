@@ -1,4 +1,4 @@
-import { Zap, Camera, Share2, Mail } from "lucide-react";
+import { Zap } from "lucide-react";
 
 export function MainFooter() {
   return (
@@ -7,7 +7,7 @@ export function MainFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
           {/* Brand Column */}
           <div className="space-y-4">
-            <a className="inline-flex items-center gap-2.5" href="#">
+            <a className="inline-flex items-center gap-2.5" href="/">
               <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white">
                 <Zap size={17} />
               </span>
@@ -30,7 +30,7 @@ export function MainFooter() {
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/"
                 >
                   Home
                 </a>
@@ -62,83 +62,83 @@ export function MainFooter() {
             </ul>
           </div>
 
-          {/* Customer Support */}
+          {/* Your Account */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Customer Support
+              Your Account
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/auth/login"
                 >
-                  Help Center
+                  Sign In
                 </a>
               </li>
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/auth/signup"
                 >
-                  Track Your Order
+                  Create Account
                 </a>
               </li>
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/#featured"
                 >
-                  Returns &amp; Warranty
+                  Featured Products
                 </a>
               </li>
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/#categories"
                 >
-                  Contact Us
+                  Categories
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Shopping Information */}
+          {/* Explore */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Shopping Information
+              Explore
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/#new-arrivals"
                 >
-                  Shipping &amp; Delivery
+                  Latest Products
                 </a>
               </li>
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/#deals"
                 >
-                  Payment Methods
+                  Deals
                 </a>
               </li>
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/#categories"
                 >
-                  Privacy Policy
+                  Shop by Category
                 </a>
               </li>
               <li>
                 <a
                   className="hover:text-white transition-colors duration-200"
-                  href="#"
+                  href="/"
                 >
-                  Terms of Service
+                  Back to Top
                 </a>
               </li>
             </ul>
@@ -150,29 +150,6 @@ export function MainFooter() {
           <p className="text-sm text-slate-500">
             © 2026 NexusShop. All rights reserved.
           </p>
-          <div className="flex items-center gap-2.5">
-            <a
-              aria-label="Instagram"
-              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors duration-200"
-              href="#"
-            >
-              <Camera size={16} />
-            </a>
-            <a
-              aria-label="Share"
-              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors duration-200"
-              href="#"
-            >
-              <Share2 size={16} />
-            </a>
-            <a
-              aria-label="Email"
-              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition-colors duration-200"
-              href="#"
-            >
-              <Mail size={16} />
-            </a>
-          </div>
         </div>
       </div>
     </footer>

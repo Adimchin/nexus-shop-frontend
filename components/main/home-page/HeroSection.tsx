@@ -34,14 +34,14 @@ export function HeroSection() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition-colors duration-200 shadow-lg shadow-indigo-950/50"
                 href="#featured"
               >
-                Shop Featured Gear
+                Shop Products
                 <ArrowRight size={17} />
               </a>
               <a
                 className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white/5 border border-white/15 text-white text-sm font-medium hover:bg-white/10 transition-colors duration-200"
                 href="#categories"
               >
-                Browse Departments
+                Browse Categories
               </a>
             </div>
 
@@ -49,15 +49,15 @@ export function HeroSection() {
             <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <ShieldCheck size={16} className="text-indigo-400 shrink-0" />
-                <span>2-Year Warranty</span>
+                <span>Curated Tech</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <CheckCircle2 size={16} className="text-indigo-400 shrink-0" />
-                <span>100% Authentic</span>
+                <span>Clear Pricing</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <Truck size={16} className="text-indigo-400 shrink-0" />
-                <span>Tracked Delivery</span>
+                <span>Secure Sign-in</span>
               </div>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function HeroSection() {
                   </p>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-semibold text-white shrink-0">
-                  From ₦45,000
+                  Featured gear from ₦18,000
                 </span>
               </div>
             </div>
