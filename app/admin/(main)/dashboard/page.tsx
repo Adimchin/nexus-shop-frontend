@@ -24,7 +24,7 @@ export default async function AdminDashboard({
       </section>
 
       <section className="flex sm:flex-row flex-wrap flex-col gap-5">
-        <div className="flex-2 bg-white border rounded-lg border-[#6F778E]/20 min-w-[360px] ">
+        <div className="flex-2 bg-white border rounded-lg border-[#6F778E]/20 min-w-[360px] w-full">
           <p className="flex justify-between items-center bg-gray-50 py-6 px-4">
             <span className="font-semibold text-xl text-black/90">
               Recent Products
