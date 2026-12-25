@@ -33,8 +33,7 @@ export async function Categories() {
   return (
     <>
       {categoriesData.map((category, index) => {
-        const productCount = Number(category.category_total ?? 0);
-        const countLabel = `${productCount} ${productCount === 1 ? "Product" : "Products"}`;
+        const countLabel = `${category.category_total ?? 0} Products`;
 
         return index < 2 ? (
           <a
@@ -55,7 +54,7 @@ export async function Categories() {
                 </p>
               )}
               <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                Shop this department
+                Explore department
                 <ArrowUpRight size={14} />
               </span>
             </div>

@@ -15,23 +15,23 @@ import PromotionalBanner from "@/components/main/home-page/PromotionalBanner";
 const benefits = [
   {
     icon: ShieldCheck,
-    title: "Curated Tech",
-    description: "Audio, wearables, laptops, and accessories selected for everyday setups.",
+    title: "Verified Hardware",
+    description: "100% authentic electronics tested for daily durability.",
   },
   {
     icon: Lock,
-    title: "Secure Sign-in",
-    description: "Your account is protected with verified email sign-in.",
+    title: "Secure Checkout",
+    description: "Encrypted payments with trusted local and global gateways.",
   },
   {
     icon: Truck,
-    title: "Clear Pricing",
-    description: "See the current price and any discount before you add an item.",
+    title: "Tracked Delivery",
+    description: "Fast, insured nationwide shipping straight to your door.",
   },
   {
     icon: Headphones,
-    title: "Built for Your Setup",
-    description: "Shop by department to find gear that fits how you work and play.",
+    title: "Specialist Support",
+    description: "Dedicated tech specialists ready to help 7 days a week.",
   },
 ];
 
@@ -55,7 +55,6 @@ async function HeaderWithUser() {
   return <MainHeader user={data} />;
 }
 
-
 export default function HomePage() {
   return (
     <>
@@ -69,14 +68,14 @@ export default function HomePage() {
 
         {/* 3. Category Section ("Shop by Category") */}
         <section
-          className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20 scroll-mt-20"
+          className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20"
           id="categories"
         >
           <HomeSectionHeader
             eyebrow="Departments"
             title="Shop by Category"
             description="Find the exact hardware and accessories tailored to your setup"
-            actionLabel="Shop featured"
+            actionLabel="All departments"
             actionHref="#featured"
           />
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-4 md:gap-5">
@@ -86,20 +85,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Featured Products */}
+        {/* 4. Featured Products ("Featured Products") */}
         <section
-          className="scroll-mt-20 border-y border-slate-200/80 bg-slate-50/80 py-14 md:py-20"
+          className="bg-slate-50/80 border-y border-slate-200/80 py-14 md:py-20"
           id="featured"
         >
-          <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="max-w-7xl mx-auto px-4 md:px-8">
             <HomeSectionHeader
-              actionHref="#new-arrivals"
-              actionLabel="See latest products"
-              description="Handpicked essentials engineered for performance and reliability"
               eyebrow="Flagship Picks"
               title="Featured Products"
+              description="Handpicked essentials engineered for performance and reliability"
+              actionLabel="View all products"
+              actionHref="#new-arrivals"
             />
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
               <Suspense fallback={<HomeProductsSkeleton />}>
                 <HomeProducts type="featured" />
               </Suspense>
@@ -112,7 +111,7 @@ export default function HomePage() {
 
         {/* 6. New Arrivals ("Just Arrived") */}
         <section
-          className="max-w-7xl mx-auto px-4 md:px-8 pb-16 md:pb-20 scroll-mt-20"
+          className="max-w-7xl mx-auto px-4 md:px-8 pb-16 md:pb-20"
           id="new-arrivals"
         >
           <HomeSectionHeader
@@ -122,7 +121,7 @@ export default function HomePage() {
             actionLabel="Shop featured"
             actionHref="#featured"
           />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             <Suspense fallback={<HomeProductsSkeleton />}>
                 <HomeProducts />
               </Suspense>
@@ -132,7 +131,7 @@ export default function HomePage() {
         {/* 7. Benefits Section */}
         <section className="border-y border-slate-200 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
               {benefits.map((benefit) => {
                 const Icon = benefit.icon;
                 return (
@@ -158,34 +157,46 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Account call to action */}
-        <section className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
-          <div className="grid items-center gap-8 rounded-2xl bg-slate-950 p-8 text-white md:p-12 lg:grid-cols-12">
-            <div className="space-y-2 lg:col-span-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
-                NexusShop account
+        {/* 8. Newsletter Section */}
+        <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-18">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+                Nexus Insider
               </p>
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-                Keep your tech shopping in one place
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-950">
+                Stay in the Loop
               </h2>
-              <p className="max-w-xl text-sm leading-relaxed text-slate-300 md:text-base">
-                Create an account to sign in securely and continue shopping
-                across visits.
+              <p className="text-sm md:text-base text-slate-600 max-w-md">
+                Subscribe for early access to new hardware drops, exclusive
+                bundle pricing, and setup guides.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-              <a
-                className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
-                href="/auth/signup"
+            <div className="lg:col-span-6">
+              <form
+                className="flex flex-col sm:flex-row gap-3"
+                id="newsletter-form"
               >
-                Create account
-              </a>
-              <a
-                className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-                href="/auth/login"
+                <input
+                  aria-label="Email address"
+                  className="flex-1 px-4 py-3.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
+                  placeholder="Enter your email address"
+                  required
+                  type="email"
+                />
+                <button
+                  className="px-6 py-3.5 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-indigo-600 transition-colors duration-200 shrink-0"
+                  type="submit"
+                >
+                  Subscribe
+                </button>
+              </form>
+              <p
+                className="hidden text-xs font-medium text-indigo-600 mt-3"
+                id="newsletter-msg"
               >
-                Sign in
-              </a>
+                Thanks for subscribing! Check your inbox soon.
+              </p>
             </div>
           </div>
         </section>

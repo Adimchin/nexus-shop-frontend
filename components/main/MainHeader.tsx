@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Zap,
   ShoppingCart,
+  Heart,
   UserRound,
   Search,
   Menu,
@@ -15,28 +16,12 @@ import { logout } from "@/lib/authActions";
 import { useRouter } from "next/navigation";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/#featured" },
-  { label: "Categories", href: "/#categories" },
-  { label: "Deals", href: "/#deals" },
+  { label: "Home", href: "#", active: true },
+  { label: "Shop", href: "#featured", active: false },
+  { label: "Categories", href: "#categories", active: false },
+  { label: "Deals", href: "#deals", active: false },
 ];
 
-function SearchBox({ mobile = false }: { mobile?: boolean }) {
-  return (
-    <div className={mobile ? "relative" : "relative hidden w-56 lg:block xl:w-72"}>
-      <Search
-        size={16}
-        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-      />
-      <input
-        aria-label="Search for products"
-        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
-        placeholder="Search gear, audio, laptops..."
-        type="search"
-      />
-    </div>
-  );
-}
 
 export function MainHeader({
   user,
@@ -51,119 +36,152 @@ export function MainHeader({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
-
   const logoutHandler = async () => {
-    const { error } = await logout();
-    if (error) {
-      alert("could not log out at this moment");
-      return;
-    }
-    router.push("/auth/login");
-    router.refresh();
-  };
+   const {error} = await logout();
+   if(error){
+    alert('could not log out at this moment');
+    return;
+   };
+   router.push('/auth/login');
+
+  }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 md:px-8">
+    <header className="bg-white/90 backdrop-blur-md sticky top-0 w-full z-50 border-b border-slate-200/80">
+      <div className="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16 gap-4">
+        {/* Left: Brand Logo & Mobile Menu Button */}
         <div className="flex items-center gap-3">
           <button
-            aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 transition-colors duration-200 hover:bg-slate-100 hover:text-indigo-600 md:hidden"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:text-indigo-600 hover:bg-slate-100 transition-colors duration-200"
+            id="mobile-menu-btn"
             type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <Link className="flex shrink-0 items-center gap-2.5" href="/">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 text-white shadow-sm">
+          <a className="flex items-center gap-2.5 shrink-0" href="#">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-950 text-white shadow-sm">
               <Zap size={17} className="text-indigo-400" />
             </span>
-            <span className="text-xl font-bold tracking-tight text-slate-950">
+            <span className="text-xl font-bold text-slate-950 tracking-tight">
               NexusShop
             </span>
-          </Link>
+          </a>
         </div>
 
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 md:flex">
+        {/* Center: Desktop Navigation Links */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-1"
+        >
           {navLinks.map((link) => (
             <a
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-              href={link.href}
               key={link.label}
+              className={
+                link.active
+                  ? "text-sm font-semibold text-indigo-600 bg-indigo-50/80 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  : "text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+              }
+              href={link.href}
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
-          <SearchBox />
-
-          <button
-            aria-label="Shopping Cart"
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-            type="button"
-          >
-            <ShoppingCart size={18} />
-          </button>
-
-          {user ? (
+        {/* Right: Search Bar & Trailing Icon Actions */}
+        {user ? (
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <div className="hidden lg:flex items-center relative w-64 xl:w-72">
+              <Search
+                size={16}
+                className="absolute left-3.5 text-slate-400 pointer-events-none"
+              />
+              <input
+                aria-label="Search for products"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-all duration-200"
+                placeholder="Search gear, audio, laptops..."
+                type="search"
+              />
+            </div>
             <div
               aria-label="Account"
-              className="group relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200 cursor-pointer relative group"
+              
             >
               <UserRound size={18} />
-              <div
-                className="absolute -bottom-11 right-0 hidden items-center gap-3 bg-white px-3 py-3 shadow-md group-hover:flex"
-                onClick={logoutHandler}
-              >
-                <LogOut size={16} />
+              <div className="hidden items-center gap-3 bg-white py-3 px-3 absolute -bottom-11 left-0 group-hover:flex" onClick={logoutHandler}>
+                <LogOut size={16}/>
                 <span className="text-sm">Logout</span>
               </div>
             </div>
-          ) : (
-            <>
-              <Link
-                className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 sm:block"
-                href="/auth/login"
+            <button
+              aria-label="Wishlist"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
+              type="button"
+            >
+              <Heart size={18} />
+            </button>
+            <button
+              aria-label="Shopping Cart"
+              className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
+              type="button"
+            >
+              <ShoppingCart size={18} />
+              <span
+                className="absolute top-0.5 right-0.5 min-w-4 h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-semibold flex items-center justify-center leading-none"
+                id="cart-count"
               >
-                Sign in
-              </Link>
-              <Link
-                className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
-                href="/auth/signup"
-              >
-                Create account
-              </Link>
-            </>
-          )}
-        </div>
+                2
+              </span>
+            </button>
+          </div>
+        ) : (
+          <Link href={"/auth/login"}>
+            <div className="flex gap-1.5 sm:gap-2.5">
+              <span className="bg-blue-600 text-white font-semibold text-sm px-3 py-2 rounded-md">
+                Login / Signup
+              </span>
+            </div>
+          </Link>
+        )}
       </div>
 
+      {/* Mobile Search & Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="space-y-4 border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <SearchBox mobile />
-          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
+        <div
+          className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4"
+          id="mobile-menu"
+        >
+          <div className="relative">
+            <Search
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+            />
+            <input
+              aria-label="Search for products"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-600"
+              placeholder="Search gear, audio, laptops..."
+              type="search"
+            />
+          </div>
+          <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950"
-                href={link.href}
                 key={link.label}
                 onClick={() => setMobileMenuOpen(false)}
+                className={
+                  link.active
+                    ? "px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 text-sm font-semibold"
+                    : "px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 text-sm font-medium"
+                }
+                href={link.href}
               >
                 {link.label}
               </a>
             ))}
-            {!user && (
-              <Link
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950 sm:hidden"
-                href="/auth/login"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Sign in
-              </Link>
-            )}
           </nav>
         </div>
       )}
