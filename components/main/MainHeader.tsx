@@ -10,6 +10,7 @@ import {
   Menu,
   X,
   LogOut,
+  LayoutDashboard,
 } from "lucide-react";
 import Link from "next/link";
 import { logout } from "@/lib/authActions";
@@ -25,6 +26,7 @@ const navLinks = [
 
 export function MainHeader({
   user,
+  isAdmin,
 }: {
   user:
     | {
@@ -33,6 +35,7 @@ export function MainHeader({
         id: string;
       }
     | undefined;
+  isAdmin: boolean;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
@@ -128,9 +131,24 @@ export function MainHeader({
               className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200 cursor-pointer relative group"
             >
               <UserRound size={18} />
-              <div className="hidden items-center gap-3 bg-white py-3 px-3 absolute -bottom-11 right-0 group-hover:flex shadow-md" onClick={logoutHandler}>
-                <LogOut size={16}/>
-                <span className="text-sm">Logout</span>
+              <div className="hidden flex-col bg-white py-2 px-2 absolute top-11 right-0 group-hover:flex shadow-md rounded-lg border border-slate-200 min-w-44">
+                {isAdmin && (
+                  <Link
+                    href="/admin/dashboard"
+                    className="flex items-center gap-3 px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                  >
+                    <LayoutDashboard size={16} />
+                    <span className="text-sm">Admin Dashboard</span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={logoutHandler}
+                  className="flex items-center gap-3 px-3 py-2 rounded-md text-left text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                >
+                  <LogOut size={16} />
+                  <span className="text-sm">Logout</span>
+                </button>
               </div>
             </div>
             </>
@@ -172,6 +190,16 @@ export function MainHeader({
             />
           </div>
           <nav className="flex flex-col space-y-1">
+            {isAdmin && (
+              <Link
+                href="/admin/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 text-sm font-medium flex items-center gap-2"
+              >
+                <LayoutDashboard size={16} />
+                Admin Dashboard
+              </Link>
+            )}
             {navLinks.map((link) => (
               <Link
                 key={link.label}
