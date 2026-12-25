@@ -106,6 +106,8 @@ export function MainHeader({
             />
           </div>
 
+          {user ? (
+            <>
           <Link
             aria-label="Wishlist"
             className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
@@ -121,7 +123,6 @@ export function MainHeader({
             <ShoppingCart size={18} />
           </Link>
 
-          {user ? (
             <div
               aria-label="Account"
               className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200 cursor-pointer relative group"
@@ -132,6 +133,7 @@ export function MainHeader({
                 <span className="text-sm">Logout</span>
               </div>
             </div>
+            </>
           ) : (
             <>
               <Link
