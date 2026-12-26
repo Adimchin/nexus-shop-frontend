@@ -15,6 +15,7 @@ import {
 import { createCategory, updateCategory } from "@/lib/category-actions";
 import { DisplayModal } from "@/components/shared/DisplayModal";
 import { removeImage, uploadImage } from "@/utils/uploadImage";
+import { getStoragePath } from "@/utils/getStoragePath";
 
 type Status = string | null | undefined;
 
@@ -119,6 +120,17 @@ export function CategoryForm({ mode = "add", category, id }: CategoryFormProp) {
     if (mode === "add") {
       reset();
       setUploadedFile(null);
+    }
+
+    if (mode === "edit" && fileName && category?.img_url.includes("/categories/")) {
+      // Database update succeeded and the image was replaced. Now delete the old image.
+      const oldImagePath = getStoragePath(category.img_url, "categories");
+
+      try {
+        await removeImage([oldImagePath], "categories");
+      } catch (err) {
+        console.error("Error deleting old image:", err);
+      }
     }
     setLoading(false);
     setStatus(
