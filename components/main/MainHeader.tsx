@@ -68,7 +68,7 @@ export function MainHeader({
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-950 text-white shadow-sm">
               <Zap size={17} className="text-indigo-400" />
             </span>
-            <span className="text-xl font-bold text-slate-950 tracking-tight">
+            <span className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight">
               NexusShop
             </span>
           </Link>
@@ -113,7 +113,7 @@ export function MainHeader({
             <>
           <Link
             aria-label="Wishlist"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
+            className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200"
             href="/wishlist"
           >
             <Heart size={18} />
@@ -161,7 +161,7 @@ export function MainHeader({
                 Sign in
               </Link>
               <Link
-                className="bg-indigo-600 text-white font-semibold text-sm px-3 py-2 rounded-lg hover:bg-indigo-500 transition-colors"
+                className="bg-indigo-600 text-white font-semibold text-xs sm:text-sm px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-md sm:rounded-lg hover:bg-indigo-500 transition-colors whitespace-nowrap"
                 href="/auth/signup"
               >
                 Create account
@@ -215,6 +215,59 @@ export function MainHeader({
               </Link>
             ))}
           </nav>
+
+          {user ? (
+            <div className="border-t border-slate-200 pt-4 space-y-1">
+              <div className="px-3 pb-2">
+                <p className="text-sm font-semibold text-slate-950">{user.name}</p>
+                <p className="text-xs text-slate-500">{user.email}</p>
+              </div>
+              <Link
+                href="/wishlist"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 text-sm font-medium flex items-center gap-2"
+              >
+                <Heart size={16} />
+                Wishlist
+              </Link>
+              <Link
+                href="/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 text-sm font-medium flex items-center gap-2"
+              >
+                <ShoppingCart size={16} />
+                Cart
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  logoutHandler();
+                }}
+                className="w-full px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 text-sm font-medium flex items-center gap-2 text-left"
+              >
+                <LogOut size={16} />
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="border-t border-slate-200 pt-4 grid grid-cols-2 gap-3">
+              <Link
+                href="/auth/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg border border-slate-200 text-slate-900 text-sm font-semibold text-center hover:bg-slate-50 transition-colors"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/auth/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold text-center hover:bg-indigo-500 transition-colors"
+              >
+                Create account
+              </Link>
+            </div>
+          )}
         </div>
       )}
     </header>
