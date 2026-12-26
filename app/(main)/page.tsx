@@ -12,6 +12,7 @@ import { getUserService } from "@/services/nexushop/userServices";
 import { verifyAdminService } from "@/services/nexushop/authServices";
 import { cookies } from "next/headers";
 import PromotionalBanner from "@/components/main/home-page/PromotionalBanner";
+import { Reveal } from "@/components/shared/Reveal";
 
 const benefits = [
   {
@@ -77,6 +78,7 @@ export default function HomePage() {
           className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 py-14 md:py-20"
           id="categories"
         >
+          <Reveal>
           <HomeSectionHeader
             eyebrow="Departments"
             title="Shop by Category"
@@ -84,6 +86,7 @@ export default function HomePage() {
             actionLabel="All departments"
             actionHref="/categories"
           />
+          </Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-4 md:gap-5">
             <Suspense fallback={<CategoriesSkeleton />}>
               <Categories />
@@ -97,13 +100,15 @@ export default function HomePage() {
           id="featured"
         >
           <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <HomeSectionHeader
+            <Reveal>
+          <HomeSectionHeader
               eyebrow="Flagship Picks"
               title="Featured Products"
               description="Handpicked essentials engineered for performance and reliability"
               actionLabel="View all products"
               actionHref="/shop"
             />
+            </Reveal>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
               <Suspense fallback={<HomeProductsSkeleton />}>
                 <HomeProducts type="featured" />
@@ -120,6 +125,7 @@ export default function HomePage() {
           className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 pb-16 md:pb-20"
           id="new-arrivals"
         >
+          <Reveal>
           <HomeSectionHeader
             eyebrow="Latest Drops"
             title="Just Arrived"
@@ -127,6 +133,7 @@ export default function HomePage() {
             actionLabel="Shop all products"
             actionHref="/shop"
           />
+          </Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
             <Suspense fallback={<HomeProductsSkeleton />}>
                 <HomeProducts />
@@ -138,11 +145,11 @@ export default function HomePage() {
         <section className="border-y border-slate-200 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-              {benefits.map((benefit) => {
+              {benefits.map((benefit, index) => {
                 const Icon = benefit.icon;
                 return (
+                  <Reveal key={benefit.title} delay={index * 100} className="h-full">
                   <div
-                    key={benefit.title}
                     className="flex items-start gap-4 bg-white p-5 rounded-xl border border-slate-200/80"
                   >
                     <div className="w-10 h-10 rounded-lg bg-slate-950 text-indigo-400 flex items-center justify-center shrink-0">
@@ -157,6 +164,7 @@ export default function HomePage() {
                       </p>
                     </div>
                   </div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -165,6 +173,7 @@ export default function HomePage() {
 
         {/* 8. Newsletter Section */}
         <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-18">
+          <Reveal>
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-2">
               <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
@@ -205,6 +214,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+          </Reveal>
         </section>
       </main>
       {/* 9. Footer */}
