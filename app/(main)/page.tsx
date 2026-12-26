@@ -173,7 +173,7 @@ export default function HomePage() {
 
         {/* 8. Newsletter Section */}
         <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-18">
-          <Reveal>
+          <Reveal variant="scale">
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-2">
               <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
