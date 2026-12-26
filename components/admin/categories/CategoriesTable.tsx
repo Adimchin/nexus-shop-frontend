@@ -4,6 +4,8 @@ import Image from "next/image";
 import { DisplayModal } from "@/components/shared/DisplayModal";
 import { useState } from "react";
 import { DeleteButton } from "../products/deleteButton";
+import Link from "next/link";
+import { Pencil } from "lucide-react";
 import ProductTableSkeleton from "../products/productLoadingSkeleton";
 
 type CategoryItem = {
@@ -80,6 +82,16 @@ export function CategoriesTable({ categories, isPending }: CategoriesTableProp) 
                 </td>
                 <td className="px-6 py-4 text-end">
                   <div className="flex items-center justify-end gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
+                    <Link href={`/admin/categories/${category.id}/edit`}>
+                      <button
+                        className="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-colors"
+                        title="Edit"
+                      >
+                        <span className="material-symbols-outlined text-lg">
+                          <Pencil size={17} />
+                        </span>
+                      </button>
+                    </Link>
                     <DeleteButton
                       page="category"
                       setStatusMessage={setStatusMessage}
