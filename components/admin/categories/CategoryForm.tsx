@@ -8,18 +8,31 @@ import { Save } from "lucide-react";
 import { useState, type ChangeEvent } from "react";
 import {
   categoryAddSchema,
+  categoryEditSchema,
   type CategoryFormInput,
   type CategoryInput,
 } from "@/lib/zod/category-schema";
-import { createCategory } from "@/lib/category-actions";
+import { createCategory, updateCategory } from "@/lib/category-actions";
 import { DisplayModal } from "@/components/shared/DisplayModal";
 import { removeImage, uploadImage } from "@/utils/uploadImage";
 
 type Status = string | null | undefined;
 
-export function CategoryForm() {
+interface CategoryFormProp {
+  mode?: "add" | "edit";
+  category?: {
+    name: string;
+    description: string;
+    img_url: string;
+  };
+  id?: string;
+}
+
+export function CategoryForm({ mode = "add", category, id }: CategoryFormProp) {
   const [loading, setLoading] = useState<boolean>(false);
-  const [uploadedFile, setUploadedFile] = useState<string | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<string | null>(() =>
+    category ? category.img_url : null,
+  );
   const [status, setStatus] = useState<Status>(null);
 
   const {
@@ -28,12 +41,20 @@ export function CategoryForm() {
     reset,
     formState: { errors },
   } = useForm<CategoryFormInput, unknown, CategoryInput>({
-    resolver: zodResolver(categoryAddSchema),
-    defaultValues: {
-      name: "",
-      description: "",
-      image: undefined,
-    },
+    resolver: zodResolver(
+      mode === "edit" ? categoryEditSchema : categoryAddSchema,
+    ),
+    defaultValues: category
+      ? {
+          name: category.name,
+          description: category.description,
+          image: undefined,
+        }
+      : {
+          name: "",
+          description: "",
+          image: undefined,
+        },
   });
 
   const onFileUploadChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -46,38 +67,66 @@ export function CategoryForm() {
   };
 
   const onSubmit = async (data: CategoryInput) => {
-    const file = data.image[0];
-    const fileName = `${crypto.randomUUID()}-${file.name}`;
+    let imageUrl = category?.img_url;
+    let fileName;
+
+    if (data.image?.length) {
+      const file = data.image[0];
+      fileName = `${crypto.randomUUID()}-${file.name}`;
+
+      setLoading(true);
+
+      const uploadRes = await uploadImage(file, fileName, "categories");
+
+      if (!uploadRes?.success || !uploadRes.publicUrl) {
+        console.log("Error uploading category image:", uploadRes?.error);
+        setStatus("Error uploading category image.");
+        setLoading(false);
+        return;
+      }
+
+      imageUrl = uploadRes.publicUrl;
+    }
 
     setLoading(true);
 
-    const uploadRes = await uploadImage(file, fileName, "categories");
-
-    if (!uploadRes?.success || !uploadRes.publicUrl) {
-      console.log("Error uploading category image:", uploadRes?.error);
-      setStatus("Error uploading category image.");
-      setLoading(false);
-      return;
-    }
-
-    const { error, message } = await createCategory({
-      name: data.name,
-      description: data.description,
-      img_url: uploadRes.publicUrl,
-    });
+    const { error, message } =
+      mode === "add"
+        ? await createCategory({
+            name: data.name,
+            description: data.description,
+            img_url: String(imageUrl),
+          })
+        : await updateCategory(
+            {
+              name: data.name,
+              description: data.description,
+              img_url: String(imageUrl),
+            },
+            id,
+          );
 
     if (error) {
-      console.error("Error creating category:", error);
-      await removeImage([fileName], "categories");
+      console.error("Error saving category:", error);
+      if (fileName) {
+        await removeImage([fileName], "categories");
+      }
       setLoading(false);
-      setStatus(error.message || "Error creating category.");
+      setStatus(error.message || "Error saving category.");
       return;
     }
 
-    reset();
-    setUploadedFile(null);
+    if (mode === "add") {
+      reset();
+      setUploadedFile(null);
+    }
     setLoading(false);
-    setStatus(message || "Category added successfully!");
+    setStatus(
+      message ||
+        (mode === "add"
+          ? "Category added successfully!"
+          : "Category updated successfully!"),
+    );
   };
 
   const imageRegister = register("image");
