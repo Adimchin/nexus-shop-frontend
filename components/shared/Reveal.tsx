@@ -6,9 +6,22 @@ interface RevealProp {
   children: ReactNode;
   className?: string;
   delay?: number;
+  variant?: "up" | "left" | "right" | "scale";
 }
 
-export function Reveal({ children, className = "", delay = 0 }: RevealProp) {
+const hiddenClasses = {
+  up: "opacity-0 translate-y-8 blur-[2px]",
+  left: "opacity-0 -translate-x-10 blur-[2px]",
+  right: "opacity-0 translate-x-10 blur-[2px]",
+  scale: "opacity-0 scale-95 translate-y-4 blur-[2px]",
+};
+
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  variant = "up",
+}: RevealProp) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -47,7 +60,9 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProp) {
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`${className} transition-all duration-700 ease-out motion-reduce:transition-none ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        isVisible
+          ? "opacity-100 translate-x-0 translate-y-0 scale-100 blur-0"
+          : hiddenClasses[variant]
       }`}
     >
       {children}

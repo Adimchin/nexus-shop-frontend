@@ -14,7 +14,7 @@ export default function PromotionalBanner() {
       className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 md:px-8 md:py-16"
       id="deals"
     >
-      <Reveal>
+      <Reveal variant="scale">
       <div className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white shadow-xl">
         {/* Layered glow so the panel has depth instead of reading as one flat block */}
         <div

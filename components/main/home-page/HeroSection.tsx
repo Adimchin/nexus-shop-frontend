@@ -14,7 +14,7 @@ export function HeroSection() {
       <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Hero Copy */}
-          <Reveal className="lg:col-span-6 space-y-6">
+          <Reveal className="lg:col-span-6 space-y-6" variant="left">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-indigo-300 text-xs font-semibold tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
               2026 Flagship Tech Collection
@@ -65,7 +65,7 @@ export function HeroSection() {
           </Reveal>
 
           {/* Hero Visual Showcase */}
-          <Reveal className="lg:col-span-6" delay={150}>
+          <Reveal className="lg:col-span-6" delay={150} variant="right">
             <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-slate-900 shadow-2xl">
               <img
                 alt="Curated NexusShop studio electronics including wireless headphones, aluminum smartwatch, compact speaker, and braided USB-C cables"
