@@ -4,6 +4,7 @@ import {
 } from "@/services/nexushop/productServices";
 import { Heart, ShoppingBag } from "lucide-react";
 import Link from "next/link";
+import { Reveal } from "@/components/shared/Reveal";
 
 export async function HomeProducts({ type }: { type?: string }) {
   
@@ -40,10 +41,10 @@ export async function HomeProducts({ type }: { type?: string }) {
           image: string | undefined;
           discounted_price?: number | string | null;
           category?: string;
-        }) => (
+        }, index: number) => (
+          <Reveal key={product.id} delay={(index % 4) * 100} className="h-full">
           <article
-            className="group bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col hover:border-slate-300 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-            key={product.name}
+            className="group h-full bg-white border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col hover:border-slate-300 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
           >
             <div className="relative bg-slate-100 aspect-square sm:aspect-[4/3] overflow-hidden">
               <Link aria-label={`View ${product.name}`} href={`/products/${product.id}`}>
@@ -128,6 +129,7 @@ export async function HomeProducts({ type }: { type?: string }) {
               </button>
             </div>
           </article>
+          </Reveal>
         ),
       )}
     </>

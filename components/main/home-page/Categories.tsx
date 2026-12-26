@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { getCategoriesService } from "@/services/nexushop/productServices";
+import { Reveal } from "@/components/shared/Reveal";
 
 type StorefrontCategory = {
   id: string;
@@ -38,10 +39,14 @@ export async function Categories() {
         const countLabel = `${productCount} ${productCount === 1 ? "Product" : "Products"}`;
 
         return index < 2 ? (
-          <Link
+          <Reveal
             key={category.id}
+            className="col-span-2 lg:col-span-6"
+            delay={index * 100}
+          >
+          <Link
             href={`/categories/${category.id}`}
-            className="group col-span-2 lg:col-span-6 bg-slate-50 border border-slate-200/90 rounded-2xl p-5 md:p-6 flex items-center justify-between gap-5 hover:border-slate-300 hover:bg-white hover:shadow-md transition-all duration-200"
+            className="group h-full bg-slate-50 border border-slate-200/90 rounded-2xl p-5 md:p-6 flex items-center justify-between gap-5 hover:border-slate-300 hover:bg-white hover:shadow-md transition-all duration-200"
           >
             <div className="space-y-2 min-w-0">
               <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
@@ -68,11 +73,16 @@ export async function Categories() {
               />
             </div>
           </Link>
+          </Reveal>
         ) : (
-          <Link
+          <Reveal
             key={category.id}
+            className="col-span-1 lg:col-span-3"
+            delay={index * 100}
+          >
+          <Link
             href={`/categories/${category.id}`}
-            className="group col-span-1 lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-300 hover:shadow-md transition-all duration-200"
+            className="group h-full bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-300 hover:shadow-md transition-all duration-200"
           >
             <div className="w-full aspect-[4/3] rounded-xl bg-slate-100 overflow-hidden mb-3.5">
               <img
@@ -94,6 +104,7 @@ export async function Categories() {
               />
             </div>
           </Link>
+          </Reveal>
         );
       })}
     </>
