@@ -5,6 +5,7 @@ import {
   createCategoryService,
   deleteCategoryService,
   getCategoriesService,
+  updateCategoryService,
 } from "@/services/nexushop/productServices";
 import { revalidatePath } from "next/cache";
 
@@ -50,4 +51,29 @@ export async function deleteCategory(categoryId: string) {
   revalidatePath("/admin/products/add");
 
   return { message };
+}
+
+export async function updateCategory(
+  categoryData: {
+    name: string;
+    description: string;
+    img_url: string;
+  },
+  id: string | undefined,
+) {
+  const token = (await cookies()).get("jwt")?.value;
+  const { error, data, message, status } = await updateCategoryService(
+    categoryData,
+    id,
+    token,
+  );
+
+  if (error) {
+    return { error };
+  }
+
+  revalidatePath("/admin/categories");
+  revalidatePath("/admin/products/add");
+
+  return { status, data, message };
 }

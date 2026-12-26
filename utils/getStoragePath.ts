@@ -1,8 +1,8 @@
-export function getStoragePath(imageUrl: string) {
+export function getStoragePath(imageUrl: string, bucket: string = "products") {
   const url = new URL(imageUrl);
   const path = url.pathname;
 
   return decodeURIComponent(
-    path.split("/products/")[1]
+    path.split(`/${bucket}/`)[1]
   );
 }

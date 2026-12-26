@@ -361,6 +361,66 @@ const deleteCategoryService = async (categoryId: string, token?: string) => {
   }
 };
 
+const getCategoryService = async (categoryId: string, token?: string) => {
+  try {
+    const res = await fetch(
+      `${nexusShopBaseUrl}/api/v1/categories/${categoryId}`,
+      {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      },
+    );
+    const parsedRes = await res.json();
+
+    return parsedRes;
+  } catch (err) {
+    if (err instanceof Error) {
+      console.error(err);
+      return { error: { message: err.message } };
+    }
+    console.error("An unknown error occurred while getting the category.");
+    return {
+      error: {
+        message: "An unknown error occurred while getting the category.",
+      },
+    };
+  }
+};
+
+const updateCategoryService = async (
+  categoryData: {
+    name: string;
+    description: string;
+    img_url: string;
+  },
+  id: string | undefined,
+  token?: string,
+) => {
+  try {
+    const res = await fetch(`${nexusShopBaseUrl}/api/v1/categories/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(categoryData),
+    });
+    const parsedRes = await res.json();
+
+    return parsedRes;
+  } catch (err) {
+    if (err instanceof Error) {
+      console.error(err);
+      return { error: { message: err.message } };
+    }
+    console.error("An unknown error occurred while updating category");
+    return {
+      error: {
+        message: "An unknown error occurred while updating category",
+      },
+    };
+  }
+};
+
 export {
   getProducts,
   addProductService,
@@ -372,4 +432,6 @@ export {
   getCategoriesService,
   createCategoryService,
   deleteCategoryService,
+  getCategoryService,
+  updateCategoryService,
 };
