@@ -3,7 +3,7 @@ import {
   getRecentProductsService,
 } from "@/services/nexushop/productServices";
 import { Reveal } from "@/components/shared/Reveal";
-import { ProductCard, type Product } from "@/components/main/ProductCard";
+import { ProductCard, type Product } from "@/components/shared/ProductCard";
 
 export async function HomeProducts({ type }: { type?: string }) {
   let productsData;
