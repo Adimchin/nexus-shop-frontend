@@ -1,4 +1,4 @@
-import type { Product } from "@/components/main/ProductCard";
+import type { Product } from "@/components/shared/ProductCard";
 
 // Mock data for the shop page UI, shaped like the real API response
 // (price/discounted_price as strings, like Postgres DECIMAL).

@@ -1,41 +1,35 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Search, SearchX } from "lucide-react";
-import { ProductCard, type Product } from "@/components/main/ProductCard";
+import { ProductCard, type Product } from "@/components/shared/ProductCard";
+import { formatNumber } from "@/utils/format-number";
+import { getEffectivePrice } from "@/utils/effective-price";
 import { Reveal } from "@/components/shared/Reveal";
 
 const PRODUCTS_PER_PAGE = 8;
 
 type SortOption = "featured" | "price-low" | "price-high" | "newest";
 
-function effectivePrice(product: Product) {
-  const price = Number(product.price);
-  const discountedPrice = Number(product.discounted_price);
-  return product.discounted_price && discountedPrice < price
-    ? discountedPrice
-    : price;
-}
-
 export function ShopClient({ products }: { products: Product[] }) {
-  const categories = useMemo(
-    () => [
-      "All",
-      ...Array.from(
-        new Set(products.map((product) => product.category).filter(Boolean)),
-      ),
-    ] as string[],
-    [products],
-  );
+  // Build the category list: "All" first, then each category once.
+  const categories: string[] = ["All"];
+  products.forEach((product) => {
+    if (product.category && !categories.includes(product.category)) {
+      categories.push(product.category);
+    }
+  });
 
-  const maxProductPrice = useMemo(
-    () =>
-      Math.ceil(
-        Math.max(...products.map((product) => effectivePrice(product))) /
-          10000,
-      ) * 10000,
-    [products],
-  );
+  // The slider goes up to the highest product price, rounded up
+  // to the next 10,000 so the top of the range is a clean number.
+  let highestPrice = 0;
+  products.forEach((product) => {
+    const price = getEffectivePrice(product);
+    if (price > highestPrice) {
+      highestPrice = price;
+    }
+  });
+  const maxProductPrice = Math.ceil(highestPrice / 10000) * 10000;
 
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -47,72 +41,59 @@ export function ShopClient({ products }: { products: Product[] }) {
 
   const priceLimit = maxPrice ?? maxProductPrice;
 
-  const filteredProducts = useMemo(() => {
-    const filtered = products.filter((product) => {
-      if (
-        selectedCategory !== "All" &&
-        product.category !== selectedCategory
-      ) {
-        return false;
-      }
+  // Start with every product, then apply one filter at a time.
+  // If a filter is not set, it is skipped and the list moves on.
+  let filteredProducts = products;
 
-      if (
-        search.trim() &&
-        !product.name.toLowerCase().includes(search.trim().toLowerCase())
-      ) {
-        return false;
-      }
+  if (selectedCategory !== "All") {
+    filteredProducts = filteredProducts.filter(
+      (product) => product.category === selectedCategory,
+    );
+  }
 
-      if (effectivePrice(product) > priceLimit) {
-        return false;
-      }
+  if (search.trim()) {
+    filteredProducts = filteredProducts.filter((product) =>
+      product.name.toLowerCase().includes(search.trim().toLowerCase()),
+    );
+  }
 
-      if (inStockOnly && product.stock <= 0) {
-        return false;
-      }
+  filteredProducts = filteredProducts.filter(
+    (product) => getEffectivePrice(product) <= priceLimit,
+  );
 
-      if (
-        onSaleOnly &&
-        !(
-          product.discounted_price &&
-          Number(product.discounted_price) < Number(product.price)
-        )
-      ) {
-        return false;
-      }
+  if (inStockOnly) {
+    filteredProducts = filteredProducts.filter(
+      (product) => product.stock > 0,
+    );
+  }
 
-      return true;
-    });
+  if (onSaleOnly) {
+    filteredProducts = filteredProducts.filter(
+      (product) =>
+        product.discounted_price &&
+        Number(product.discounted_price) < Number(product.price),
+    );
+  }
 
-    switch (sort) {
-      case "price-low":
-        return [...filtered].sort(
-          (a, b) => effectivePrice(a) - effectivePrice(b),
-        );
-      case "price-high":
-        return [...filtered].sort(
-          (a, b) => effectivePrice(b) - effectivePrice(a),
-        );
-      case "newest":
-        return [...filtered].sort(
-          (a, b) =>
-            new Date(b.created_at ?? 0).getTime() -
-            new Date(a.created_at ?? 0).getTime(),
-        );
-      default:
-        return [...filtered].sort(
-          (a, b) => Number(b.featured) - Number(a.featured),
-        );
-    }
-  }, [
-    products,
-    selectedCategory,
-    search,
-    priceLimit,
-    inStockOnly,
-    onSaleOnly,
-    sort,
-  ]);
+  if (sort === "price-low") {
+    filteredProducts = [...filteredProducts].sort(
+      (a, b) => getEffectivePrice(a) - getEffectivePrice(b),
+    );
+  } else if (sort === "price-high") {
+    filteredProducts = [...filteredProducts].sort(
+      (a, b) => getEffectivePrice(b) - getEffectivePrice(a),
+    );
+  } else if (sort === "newest") {
+    filteredProducts = [...filteredProducts].sort(
+      (a, b) =>
+        new Date(b.created_at ?? 0).getTime() -
+        new Date(a.created_at ?? 0).getTime(),
+    );
+  } else {
+    filteredProducts = [...filteredProducts].sort(
+      (a, b) => Number(b.featured) - Number(a.featured),
+    );
+  }
 
   const totalPages = Math.max(
     1,
@@ -197,9 +178,7 @@ export function ShopClient({ products }: { products: Product[] }) {
               htmlFor="max-price"
             >
               Price: up to ₦
-              {priceLimit.toLocaleString("en-NG", {
-                maximumFractionDigits: 0,
-              })}
+{formatNumber(priceLimit)}
             </label>
             <input
               className="w-full accent-indigo-600"
@@ -269,7 +248,16 @@ export function ShopClient({ products }: { products: Product[] }) {
                 delay={(index % 4) * 100}
                 className="h-full"
               >
-                <ProductCard product={product} />
+                <ProductCard
+                  product={product}
+                  isNew={
+                    product.created_at
+                      ? Date.now() -
+                          new Date(product.created_at).getTime() <=
+                        30 * 24 * 60 * 60 * 1000
+                      : false
+                  }
+                />
               </Reveal>
             ))}
           </div>

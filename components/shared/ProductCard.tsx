@@ -1,5 +1,7 @@
 import { Heart, ShoppingBag } from "lucide-react";
 import Link from "next/link";
+import { formatNumber } from "@/utils/format-number";
+import { getEffectivePrice } from "@/utils/effective-price";
 
 export interface Product {
   id: string;
@@ -19,9 +21,10 @@ export interface Product {
 interface ProductCardProp {
   product: Product;
   type?: "featured" | "recent";
+  isNew?: boolean;
 }
 
-export function ProductCard({ product, type }: ProductCardProp) {
+export function ProductCard({ product, type, isNew = false }: ProductCardProp) {
   const price = Number(product.price);
   const discountedPrice = Number(product.discounted_price);
   const hasDiscount =
@@ -30,10 +33,6 @@ export function ProductCard({ product, type }: ProductCardProp) {
     ? Math.round(((price - discountedPrice) / price) * 100)
     : 0;
 
-  const isNew = product.created_at
-    ? Date.now() - new Date(product.created_at).getTime() <=
-      30 * 24 * 60 * 60 * 1000
-    : false;
 
   // Homepage sections pass `type` to force their label. Everywhere else
   // (the shop page) the label is decided from the product itself:
@@ -92,14 +91,11 @@ export function ProductCard({ product, type }: ProductCardProp) {
           </p>
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-3">
             <span className="text-base sm:text-lg font-bold text-slate-950">
-              ₦
-              {(hasDiscount ? discountedPrice : price).toLocaleString("en-NG", {
-                maximumFractionDigits: 0,
-              })}
+              ₦{formatNumber(getEffectivePrice(product))}
             </span>
             {hasDiscount && (
               <span className="text-sm text-slate-400 line-through">
-                ₦{price.toLocaleString("en-NG", { maximumFractionDigits: 0 })}
+                ₦{formatNumber(price)}
               </span>
             )}
           </div>

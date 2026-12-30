@@ -14,13 +14,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { logout } from "@/lib/authActions";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const navLinks = [
-  { label: "Home", href: "/", active: true },
-  { label: "Shop", href: "/shop", active: false },
-  { label: "Categories", href: "/categories", active: false },
-  { label: "Deals", href: "/deals", active: false },
+  { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
+  { label: "Categories", href: "/categories" },
+  { label: "Deals", href: "/deals" },
 ];
 
 
@@ -39,6 +39,13 @@ export function MainHeader({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+
+  // A link is active on its own page, and on pages under it
+  // (for example /categories/123 still highlights Categories).
+  // Home is exact-match only, since every page starts with "/".
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
   const logoutHandler = async () => {
    const {error} = await logout();
    if(error){
@@ -83,7 +90,7 @@ export function MainHeader({
             <Link
               key={link.label}
               className={
-                link.active
+                isActive(link.href)
                   ? "text-sm font-semibold text-indigo-600 bg-indigo-50/80 px-3 py-1.5 rounded-lg transition-colors duration-200"
                   : "text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
               }
@@ -205,7 +212,7 @@ export function MainHeader({
                 key={link.label}
                 onClick={() => setMobileMenuOpen(false)}
                 className={
-                  link.active
+                  isActive(link.href)
                     ? "px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 text-sm font-semibold"
                     : "px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 text-sm font-medium"
                 }
