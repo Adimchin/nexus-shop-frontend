@@ -1,6 +1,4 @@
 import { HeroSection } from "@/components/main/home-page/HeroSection";
-import { MainHeader } from "@/components/main/MainHeader";
-import { MainFooter } from "@/components/main/MainFooter";
 import { Categories } from "@/components/main/home-page/Categories";
 import { HomeSectionHeader } from "@/components/main/home-page/HomeSectionHeader";
 import { HomeProducts } from "@/components/main/home-page/HomeProducts";
@@ -8,9 +6,6 @@ import { ShieldCheck, Lock, Truck, Headphones } from "lucide-react";
 import { Suspense } from "react";
 import { CategoriesSkeleton } from "@/components/main/home-page/CategoriesSkeleton";
 import { HomeProductsSkeleton } from "@/components/main/home-page/HomeProductsSkeleton";
-import { getUserService } from "@/services/nexushop/userServices";
-import { verifyAdminService } from "@/services/nexushop/authServices";
-import { cookies } from "next/headers";
 import PromotionalBanner from "@/components/main/home-page/PromotionalBanner";
 import { Reveal } from "@/components/shared/Reveal";
 
@@ -37,39 +32,9 @@ const benefits = [
   },
 ];
 
-async function HeaderWithUser() {
-  const cookieStore = await cookies();
-  const jwtCookie = cookieStore.get("jwt");
-
-  let data;
-  let error;
-  let isAdmin = false;
-
-  if (jwtCookie) {
-    const token = String(jwtCookie?.value);
-    const parsedRes = await getUserService(token);
-    data = parsedRes.data;
-    error = parsedRes.error;
-
-    const adminRes = await verifyAdminService(token);
-    isAdmin = !adminRes.error;
-  }
-
-  if (error) {
-    console.log("Getting user error", error);
-  }
-
-  return <MainHeader user={data} isAdmin={isAdmin} />;
-}
-
 export default function HomePage() {
   return (
-    <>
-      <Suspense fallback={<MainHeader user={undefined} isAdmin={false} />}>
-        <HeaderWithUser />
-      </Suspense>
-
-      <main className="bg-white">
+    <main className="bg-white">
         {/* 2. Hero Section */}
         <HeroSection />
 
@@ -216,9 +181,6 @@ export default function HomePage() {
           </div>
           </Reveal>
         </section>
-      </main>
-      {/* 9. Footer */}
-      <MainFooter />
-    </>
+    </main>
   );
 }
