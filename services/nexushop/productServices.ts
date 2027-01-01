@@ -1,17 +1,31 @@
 import nexusShopBaseUrl from "@/api/nexushopApi";
 
+export interface Category {
+  id: string;
+  name: string;
+  description?: string | null;
+  img_url: string;
+  total_categories?: string;
+  category_total?: number | string;
+}
+
 const getProducts = async (
   {
     categories,
     sort,
     search,
     featured,
+    onSale,
+    maxPrice,
+    inStock,
   }: {
-    page?: string;
     categories?: string;
     sort?: string;
     search?: string;
     featured?: boolean | string;
+    onSale?: boolean | string;
+    maxPrice?: string;
+    inStock?: boolean | string;
   },
   offset?: number,
   limit?: number | string,
@@ -19,7 +33,7 @@ const getProducts = async (
 ) => {
   try {
     const res = await fetch(
-      `${nexusShopBaseUrl}/api/v1/products?category=${categories ?? "All"}&sort=${sort ?? "newest-first"}&search=${search ?? ""}&offset=${offset ?? 0}&featured=${featured ?? false}&limit=${limit ?? 5}`,
+      `${nexusShopBaseUrl}/api/v1/products?category=${categories ?? "All"}&sort=${sort ?? "newest-first"}&search=${search ?? ""}&offset=${offset ?? 0}&featured=${featured ?? false}&limit=${limit ?? 5}&onSale=${onSale ?? false}&inStock=${inStock ?? false}&maxPrice=${maxPrice}`,
       {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       },
@@ -248,27 +262,22 @@ const getCategoriesService: (
   token?: string,
 ) => Promise<
   | {
-      data: {
-        id: string;
-        name: string;
-        description?: string | null;
-        img_url: string;
-        total_categories?: string;
-        category_total?: number | string;
-      }[];
+      data: Category[];
       message: "string";
       total_categories: number;
+      error?: undefined;
     }
   | {
+      data?: undefined;
       error: {
         message: string;
       };
     }
-> = async (offset, limit = 5, token) => {
+> = async (offset = 0, limit = 5, token) => {
   try {
     const url =
       offset !== undefined
-        ? `${nexusShopBaseUrl}/api/v1/categories?offset=${offset ?? 0}&limit=${limit}`
+        ? `${nexusShopBaseUrl}/api/v1/categories?offset=${offset}&limit=${limit}`
         : `${nexusShopBaseUrl}/api/v1/categories`;
     const res = await fetch(url, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
