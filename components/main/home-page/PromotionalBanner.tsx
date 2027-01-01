@@ -16,7 +16,6 @@ export default function PromotionalBanner() {
     >
       <Reveal variant="scale">
       <div className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white shadow-xl">
-        {/* Layered glow so the panel has depth instead of reading as one flat block */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-indigo-600/30 blur-3xl transition-transform duration-700 group-hover:scale-125"

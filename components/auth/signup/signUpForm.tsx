@@ -59,16 +59,13 @@ export function SignUpForm() {
       )}
       <form className="space-y-5" onSubmit={handleSubmit(submitForm)}>
         <SignUpBasicDetails register={register} errors={errors} />
-        {/* Password Field */}
         <PasswordField type="PASSWORD" register={register} errors={errors} />
-        {/* Confirm Password Field */}
         <PasswordField
           type="CONFIRM PASSWORD"
           register={register}
           errors={errors}
         />
         <TermsAndAgreement setCheckedTerms={setCheckedTerms} />
-        {/* Submit Button */}
         <button
           className="w-full mt-2 py-3 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium text-sm shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
           type="submit"

@@ -1,6 +1,5 @@
 
 
-
 export function SignUpBasicDetails({ register, errors }: any) {
   return (
     <>
@@ -40,7 +39,6 @@ export function SignUpBasicDetails({ register, errors }: any) {
           <p className="text-xs text-red-500 mt-1">{errors.fullName?.message}</p>
       </div>
     
-{/* Email Field */}
       <div>
         <label
           className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5"

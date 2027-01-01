@@ -32,7 +32,6 @@ export default async function CategoriesPage({searchParams}: {searchParams: Prom
             Product Categories
           </p>
           
-          {/* product section*/}
           <ProductSection params={params} page="categories"/>
          
         </div>

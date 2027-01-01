@@ -1,9 +1,5 @@
 import type { Product } from "@/components/shared/ProductCard";
 
-// Mock data for the shop page UI, shaped like the real API response
-// (price/discounted_price as strings, like Postgres DECIMAL).
-// Integration: replace this import in app/(main)/shop/page.tsx with
-// the real getProducts call — nothing else needs to change shape.
 export const mockProducts: Product[] = [
   {
     id: "mock-1",

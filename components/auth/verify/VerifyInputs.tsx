@@ -17,9 +17,6 @@ export function VerifyInputs({
     inputRefs.current[target]?.select();
   };
 
-  // Put every digit in `text` into consecutive boxes, starting at `startIndex`.
-  // Typing sends one digit here; pasting/autofill sends the whole code, so both
-  // paths share this one function instead of duplicating the logic.
   const fillFrom = (startIndex: number, text: string) => {
     const digits = text.replace(/\D/g, "").slice(0, values.length - startIndex);
     if (!digits) return;
@@ -30,7 +27,6 @@ export function VerifyInputs({
     });
     setValues(newValues);
 
-    // Land on the first empty box after what was filled (or the last box).
     focusInput(startIndex + digits.length);
   };
 
@@ -54,8 +50,6 @@ export function VerifyInputs({
     e: React.ClipboardEvent<HTMLInputElement>,
     index: number,
   ) => {
-    // Stop the browser putting the whole code into this one box (maxLength
-    // would truncate it to a single digit); we distribute it ourselves.
     e.preventDefault();
     fillFrom(index, e.clipboardData.getData("text"));
   };
@@ -65,8 +59,6 @@ export function VerifyInputs({
     index: number,
   ) => {
     if (e.key === "Backspace" && !values[index] && index > 0) {
-      // Current box already empty: clear and step into the previous one,
-      // so holding Backspace walks backwards deleting as it goes.
       e.preventDefault();
       const newValues = [...values];
       newValues[index - 1] = "";

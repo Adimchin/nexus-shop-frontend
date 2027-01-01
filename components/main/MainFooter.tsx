@@ -6,7 +6,6 @@ export function MainFooter() {
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-800/80">
       <div className="w-full max-w-7xl mx-auto px-4 md:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
-          {/* Brand Column */}
           <div className="space-y-4">
             <Link className="inline-flex items-center gap-2.5" href="/">
               <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white">
@@ -22,7 +21,6 @@ export function MainFooter() {
             </p>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
               Quick Links
@@ -63,7 +61,6 @@ export function MainFooter() {
             </ul>
           </div>
 
-          {/* Customer Support */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
               Customer Support
@@ -104,7 +101,6 @@ export function MainFooter() {
             </ul>
           </div>
 
-          {/* Shopping Information */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
               Shopping Information
@@ -146,7 +142,6 @@ export function MainFooter() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Social Media Icons */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-500">
             © 2026 NexusShop. All rights reserved.

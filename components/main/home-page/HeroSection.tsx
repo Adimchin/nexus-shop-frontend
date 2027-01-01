@@ -5,7 +5,6 @@ import { Reveal } from "@/components/shared/Reveal";
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-slate-950 text-white border-b border-slate-800/80">
-      {/* Subtle studio lighting backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(51,65,85,0.28),transparent_60%)]"
@@ -13,7 +12,6 @@ export function HeroSection() {
 
       <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Hero Copy */}
           <Reveal className="lg:col-span-6 space-y-6" variant="left">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-indigo-300 text-xs font-semibold tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
@@ -47,7 +45,6 @@ export function HeroSection() {
               </Link>
             </div>
 
-            {/* Compact Hardware Trust Strip */}
             <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <ShieldCheck size={16} className="text-indigo-400 shrink-0" />
@@ -64,7 +61,6 @@ export function HeroSection() {
             </div>
           </Reveal>
 
-          {/* Hero Visual Showcase */}
           <Reveal className="lg:col-span-6" delay={150} variant="right">
             <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-slate-900 shadow-2xl">
               <img

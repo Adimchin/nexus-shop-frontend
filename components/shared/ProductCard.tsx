@@ -33,10 +33,6 @@ export function ProductCard({ product, type, isNew = false }: ProductCardProp) {
     ? Math.round(((price - discountedPrice) / price) * 100)
     : 0;
 
-
-  // Homepage sections pass `type` to force their label. Everywhere else
-  // (the shop page) the label is decided from the product itself:
-  // discount first, then featured, then new.
   const label =
     type === "featured"
       ? "Featured"
