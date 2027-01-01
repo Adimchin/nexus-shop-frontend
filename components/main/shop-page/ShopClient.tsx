@@ -4,115 +4,97 @@ import { useState } from "react";
 import { Search, SearchX } from "lucide-react";
 import { ProductCard, type Product } from "@/components/shared/ProductCard";
 import { formatNumber } from "@/utils/format-number";
-import { getEffectivePrice } from "@/utils/effective-price";
 import { Reveal } from "@/components/shared/Reveal";
+import { type Category } from "@/services/nexushop/productServices";
+import { useRouter } from "next/navigation";
 
 const PRODUCTS_PER_PAGE = 8;
 
 type SortOption = "featured" | "price-low" | "price-high" | "newest";
 
-export function ShopClient({ products }: { products: Product[] }) {
+type FilterState = {
+  selectedCategory: string;
+  search: string;
+  maxPrice: number | undefined;
+  inStockOnly: boolean;
+  onSaleOnly: boolean;
+  sort: SortOption;
+};
+
+export function ShopClient({
+  products,
+  categories,
+  count,
+  page,
+  maxProductPrice,
+}: {
+  products: Product[];
+  categories: Category[];
+  count: number;
+  page?: string;
+  maxProductPrice: number;
+}) {
   // Build the category list: "All" first, then each category once.
-  const categories: string[] = ["All"];
-  products.forEach((product) => {
-    if (product.category && !categories.includes(product.category)) {
-      categories.push(product.category);
-    }
-  });
 
   // The slider goes up to the highest product price, rounded up
   // to the next 10,000 so the top of the range is a clean number.
-  let highestPrice = 0;
-  products.forEach((product) => {
-    const price = getEffectivePrice(product);
-    if (price > highestPrice) {
-      highestPrice = price;
-    }
+
+  const [filterState, setFilterState] = useState<FilterState>({
+    selectedCategory: "All",
+    search: "",
+    maxPrice: undefined,
+    inStockOnly: false,
+    onSaleOnly: false,
+    sort: "featured",
   });
-  const maxProductPrice = Math.ceil(highestPrice / 10000) * 10000;
 
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [search, setSearch] = useState("");
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [inStockOnly, setInStockOnly] = useState(false);
-  const [onSaleOnly, setOnSaleOnly] = useState(false);
-  const [sort, setSort] = useState<SortOption>("featured");
-  const [page, setPage] = useState(1);
+  const router = useRouter();
 
-  const priceLimit = maxPrice ?? maxProductPrice;
+  const totalPages = Math.ceil(count / PRODUCTS_PER_PAGE);
 
-  // Start with every product, then apply one filter at a time.
-  // If a filter is not set, it is skipped and the list moves on.
-  let filteredProducts = products;
-
-  if (selectedCategory !== "All") {
-    filteredProducts = filteredProducts.filter(
-      (product) => product.category === selectedCategory,
-    );
-  }
-
-  if (search.trim()) {
-    filteredProducts = filteredProducts.filter((product) =>
-      product.name.toLowerCase().includes(search.trim().toLowerCase()),
-    );
-  }
-
-  filteredProducts = filteredProducts.filter(
-    (product) => getEffectivePrice(product) <= priceLimit,
-  );
-
-  if (inStockOnly) {
-    filteredProducts = filteredProducts.filter(
-      (product) => product.stock > 0,
-    );
-  }
-
-  if (onSaleOnly) {
-    filteredProducts = filteredProducts.filter(
-      (product) =>
-        product.discounted_price &&
-        Number(product.discounted_price) < Number(product.price),
-    );
-  }
-
-  if (sort === "price-low") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) => getEffectivePrice(a) - getEffectivePrice(b),
-    );
-  } else if (sort === "price-high") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) => getEffectivePrice(b) - getEffectivePrice(a),
-    );
-  } else if (sort === "newest") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) =>
-        new Date(b.created_at ?? 0).getTime() -
-        new Date(a.created_at ?? 0).getTime(),
-    );
-  } else {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) => Number(b.featured) - Number(a.featured),
-    );
-  }
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE),
-  );
-  const currentPage = Math.min(page, totalPages);
-  const visibleProducts = filteredProducts.slice(
-    (currentPage - 1) * PRODUCTS_PER_PAGE,
-    currentPage * PRODUCTS_PER_PAGE,
-  );
+  const currentPage = page ?? 1;
 
   const clearFilters = () => {
-    setSelectedCategory("All");
-    setSearch("");
-    setMaxPrice(null);
-    setInStockOnly(false);
-    setOnSaleOnly(false);
-    setSort("featured");
-    setPage(1);
+    setFilterState({
+      selectedCategory: "All",
+      search: "",
+      maxPrice: undefined,
+      inStockOnly: false,
+      onSaleOnly: false,
+      sort: "featured",
+    });
+    const newFilterState = {
+      selectedCategory: "All",
+      search: "",
+      maxPrice: undefined,
+      inStockOnly: false,
+      onSaleOnly: false,
+      sort: "featured",
+    };
+    router.push(
+      `/shop?page=${1}&category=${newFilterState.selectedCategory ?? "All"}&sort=${newFilterState.sort ?? "newest-first"}&search=${newFilterState.search ?? ""}&onSale=${newFilterState.onSaleOnly ?? false}&inStock=${newFilterState.inStockOnly ?? false}&maxPrice=${newFilterState.maxPrice}`,
+    );
+  };
+
+  const filterChangeHandler = (
+    e:
+      | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+      | React.MouseEvent<HTMLButtonElement>,
+    pageNumber?: number,
+  ) => {
+
+
+    const target = e.currentTarget;
+    const newFilterState = {
+      ...filterState,
+      [target.name]: target.type === "checkbox" ? target.checked : target.value,
+    };
+
+    console.log("New filter state:", newFilterState);
+
+    router.push(
+      `/shop?page=${pageNumber ?? 1}&category=${newFilterState.selectedCategory ?? "All"}&sort=${newFilterState.sort ?? "newest-first"}&search=${newFilterState.search ?? ""}&onSale=${newFilterState.onSaleOnly ?? false}&inStock=${newFilterState.inStockOnly ?? false}&maxPrice=${newFilterState.maxPrice}`,
+    );
   };
 
   return (
@@ -125,10 +107,11 @@ export function ShopClient({ products }: { products: Product[] }) {
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-950">
             Shop
           </h1>
-          <p className="text-sm md:text-base text-slate-600">
-            Showing {visibleProducts.length} of {filteredProducts.length}{" "}
-            {filteredProducts.length === 1 ? "product" : "products"}
-          </p>
+          {totalPages > 0 && (
+            <p className="text-sm md:text-base text-slate-600">
+              Showing page {currentPage} of {Math.ceil(totalPages)}
+            </p>
+          )}
         </div>
       </Reveal>
 
@@ -136,19 +119,24 @@ export function ShopClient({ products }: { products: Product[] }) {
         <div className="flex flex-wrap gap-2">
           {categories.map((category) => (
             <button
-              key={category}
+              key={category.id}
               type="button"
-              onClick={() => {
-                setSelectedCategory(category);
-                setPage(1);
+              value={category.id}
+              name="selectedCategory"
+              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+                setFilterState((prev) => ({
+                  ...prev,
+                  selectedCategory: category.id,
+                }));
+                filterChangeHandler(e);
               }}
               className={
-                selectedCategory === category
+                filterState.selectedCategory === category.id
                   ? "px-3.5 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold transition-colors"
                   : "px-3.5 py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:border-indigo-300 hover:text-indigo-600 transition-colors"
               }
             >
-              {category}
+              {category.name}
             </button>
           ))}
         </div>
@@ -164,10 +152,14 @@ export function ShopClient({ products }: { products: Product[] }) {
               className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-all duration-200"
               placeholder="Search products..."
               type="search"
-              value={search}
+              name="search"
+              value={filterState.search}
               onChange={(event) => {
-                setSearch(event.target.value);
-                setPage(1);
+                setFilterState((prev) => ({
+                  ...prev,
+                  search: event.target.value,
+                }));
+                filterChangeHandler(event);
               }}
             />
           </div>
@@ -177,8 +169,7 @@ export function ShopClient({ products }: { products: Product[] }) {
               className="text-sm font-medium text-slate-700"
               htmlFor="max-price"
             >
-              Price: up to ₦
-{formatNumber(priceLimit)}
+              Price: up to ₦{formatNumber(maxProductPrice)}
             </label>
             <input
               className="w-full accent-indigo-600"
@@ -186,11 +177,15 @@ export function ShopClient({ products }: { products: Product[] }) {
               max={maxProductPrice}
               min={0}
               step={1000}
+              name="maxPrice"
               type="range"
-              value={priceLimit}
+              value={filterState.maxPrice ?? 0}
               onChange={(event) => {
-                setMaxPrice(Number(event.target.value));
-                setPage(1);
+                setFilterState((prev) => ({
+                  ...prev,
+                  maxPrice: Number(event.target.value),
+                }));
+                filterChangeHandler(event);
               }}
             />
           </div>
@@ -198,24 +193,32 @@ export function ShopClient({ products }: { products: Product[] }) {
           <div className="flex items-center gap-5 pb-2">
             <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
               <input
-                checked={inStockOnly}
+                checked={filterState.inStockOnly}
                 className="h-4 w-4 accent-indigo-600"
                 type="checkbox"
+                name="inStockOnly"
                 onChange={(event) => {
-                  setInStockOnly(event.target.checked);
-                  setPage(1);
+                  setFilterState((prev) => ({
+                    ...prev,
+                    inStockOnly: event.target.checked,
+                  }));
+                  filterChangeHandler(event);
                 }}
               />
               In Stock Only
             </label>
             <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
               <input
-                checked={onSaleOnly}
+                checked={filterState.onSaleOnly}
                 className="h-4 w-4 accent-indigo-600"
                 type="checkbox"
+                name="onSaleOnly"
                 onChange={(event) => {
-                  setOnSaleOnly(event.target.checked);
-                  setPage(1);
+                  setFilterState((prev) => ({
+                    ...prev,
+                    onSaleOnly: event.target.checked,
+                  }));
+                  filterChangeHandler(event);
                 }}
               />
               On Sale
@@ -225,10 +228,14 @@ export function ShopClient({ products }: { products: Product[] }) {
           <select
             aria-label="Sort products"
             className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 transition-all duration-200"
-            value={sort}
+            value={filterState.sort}
+            name="sort"
             onChange={(event) => {
-              setSort(event.target.value as SortOption);
-              setPage(1);
+              setFilterState((prev) => ({
+                ...prev,
+                sort: event.target.value as SortOption,
+              }));
+              filterChangeHandler(event);
             }}
           >
             <option value="featured">Featured</option>
@@ -239,10 +246,10 @@ export function ShopClient({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      {visibleProducts.length > 0 ? (
+      {products.length > 0 ? (
         <>
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
-            {visibleProducts.map((product, index) => (
+            {products.map((product, index) => (
               <Reveal
                 key={product.id}
                 delay={(index % 4) * 100}
@@ -252,7 +259,7 @@ export function ShopClient({ products }: { products: Product[] }) {
                   product={product}
                   isNew={
                     product.created_at
-                      ? Date.now() -
+                      ? new Date().getTime() -
                           new Date(product.created_at).getTime() <=
                         30 * 24 * 60 * 60 * 1000
                       : false
@@ -267,7 +274,7 @@ export function ShopClient({ products }: { products: Product[] }) {
               <button
                 type="button"
                 disabled={currentPage === 1}
-                onClick={() => setPage(currentPage - 1)}
+                onClick={(e) => filterChangeHandler(e, Number(currentPage) - 1)}
                 className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-600 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Previous
@@ -277,7 +284,7 @@ export function ShopClient({ products }: { products: Product[] }) {
                   <button
                     key={pageNumber}
                     type="button"
-                    onClick={() => setPage(pageNumber)}
+                    onClick={(e) => filterChangeHandler(e, pageNumber)}
                     className={
                       pageNumber === currentPage
                         ? "w-9 h-9 rounded-lg bg-indigo-600 text-white text-sm font-semibold transition-colors"
@@ -291,7 +298,7 @@ export function ShopClient({ products }: { products: Product[] }) {
               <button
                 type="button"
                 disabled={currentPage === totalPages}
-                onClick={() => setPage(currentPage + 1)}
+                onClick={(e) => filterChangeHandler(e, Number(currentPage) + 1)}
                 className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-600 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next
