@@ -4,19 +4,16 @@ import { AuthHeader } from "@/components/auth/AuthHeader";
 import { LoginForm } from "@/components/auth/login/LoginForm";
 import { AuthFooter } from "../../../components/auth/AuthFooter";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function LoginInPage() {
   
   return (
     <>
-      {/* Header*/}
       <AuthHeader />
-      {/* Main Content*/}
       <main className="w-full flex-1 flex flex-col items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
-          {/* Card Container*/}
           <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8 sm:p-10 transition-all">
-            {/* Brand & Header*/}
             <div className="flex flex-col items-center text-center mb-8">
               <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-200 mb-4">
                 <svg
@@ -40,22 +37,19 @@ export default function LoginInPage() {
                 Sign in to continue shopping and manage your account
               </p>
             </div>
-            {/* Login Form*/}
            <LoginForm />
-            {/* Bottom Footnote / Signup Link*/}
             <div className="mt-8 pt-6 border-t border-slate-100 text-center">
               <p className="text-sm text-slate-500">
                 Don&apos;t have an account?
-                <a
+                <Link
                   className="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline transition-colors ml-1"
-                  href="#"
+                  href="/auth/signup"
                 >
                   Sign up
-                </a>
+                </Link>
               </p>
             </div>
           </div>
-          {/* Security Micro-Badge*/}
           <div className="mt-6 flex items-center justify-center gap-6 text-xs text-slate-400">
             <span className="flex items-center gap-1.5">
               <svg
@@ -92,7 +86,6 @@ export default function LoginInPage() {
           </div>
         </div>
       </main>
-      {/* Footer*/}
       <AuthFooter />
     </>
   );

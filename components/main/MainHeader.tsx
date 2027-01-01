@@ -23,7 +23,6 @@ const navLinks = [
   { label: "Deals", href: "/deals" },
 ];
 
-
 export function MainHeader({
   user,
   isAdmin,
@@ -41,9 +40,6 @@ export function MainHeader({
   const router = useRouter();
   const pathname = usePathname();
 
-  // A link is active on its own page, and on pages under it
-  // (for example /categories/123 still highlights Categories).
-  // Home is exact-match only, since every page starts with "/".
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
   const logoutHandler = async () => {
@@ -59,7 +55,6 @@ export function MainHeader({
   return (
     <header className="bg-white/90 backdrop-blur-md sticky top-0 w-full z-50 border-b border-slate-200/80">
       <div className="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16 gap-4">
-        {/* Left: Brand Logo & Mobile Menu Button */}
         <div className="flex items-center gap-3">
           <button
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -81,7 +76,6 @@ export function MainHeader({
           </Link>
         </div>
 
-        {/* Center: Desktop Navigation Links */}
         <nav
           aria-label="Primary Navigation"
           className="hidden md:flex items-center gap-1"
@@ -101,7 +95,6 @@ export function MainHeader({
           ))}
         </nav>
 
-        {/* Right: Search Bar & Trailing Icon Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <div className="hidden lg:flex items-center relative w-56 xl:w-72">
             <Search
@@ -138,7 +131,7 @@ export function MainHeader({
               className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors duration-200 cursor-pointer relative group"
             >
               <UserRound size={18} />
-              <div className="hidden flex-col bg-white py-2 px-2 absolute top-11 right-0 group-hover:flex shadow-md rounded-lg border border-slate-200 min-w-44">
+              <div className="hidden flex-col bg-white py-2 px-2 absolute top-9 right-0 group-hover:flex shadow-md rounded-lg border border-slate-200 min-w-44">
                 {isAdmin && (
                   <Link
                     href="/admin/dashboard"
@@ -178,7 +171,6 @@ export function MainHeader({
         </div>
       </div>
 
-      {/* Mobile Search & Drawer Menu */}
       {mobileMenuOpen && (
         <div
           className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4"

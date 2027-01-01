@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 
 async function AdminShell({ children }: { children: React.ReactNode }) {
   const token = (await cookies()).get("jwt")?.value;
-  const { error } = await verifyAdminService(token);
+  const { error, data } = await verifyAdminService(token);
 
   if (error) {
     redirect("/auth/login");
@@ -15,8 +15,8 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div>
-      <Header />
-      <SideNav />
+      <Header/>
+      <SideNav user={data}/>
       {children}
     </div>
   );
