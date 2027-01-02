@@ -1,7 +1,6 @@
 export function TermsAndAgreement({ setCheckedTerms }: { setCheckedTerms: (checked: boolean) => void }) {
   return (
     <>
-      {/* Terms Agreement Checkbox */}
       <div className="pt-1">
         <label className="relative flex items-start gap-3 cursor-pointer select-none">
           <div className="flex items-center h-5">

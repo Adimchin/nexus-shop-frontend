@@ -50,7 +50,6 @@ export function LoginForm() {
       className="space-y-5"
       method="POST"
     >
-      {/* Email Input Field*/}
       <div>
         <label
           className="block text-sm font-medium text-slate-700 mb-1.5"
@@ -86,7 +85,6 @@ export function LoginForm() {
         </div>
         <p className="text-red-500 text-xs mt-2">{errors.email?.message}</p>
       </div>
-      {/* Password Input Field*/}
       <div>
         <div className="flex items-center justify-between mb-1.5">
           <label
@@ -151,7 +149,6 @@ export function LoginForm() {
         <p className="text-red-500 text-xs mt-2">{errors.password?.message}</p>
       </div>
 
-      {/* Remember Me Checkbox*/}
       <div className="flex items-center">
         <input
           className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer"
@@ -166,7 +163,6 @@ export function LoginForm() {
           Remember this device for 30 days
         </label>
       </div>
-      {/* Submit Button*/}
       <button
         className="group w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium text-sm shadow-sm hover:shadow transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
         type="submit"

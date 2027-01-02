@@ -5,10 +5,6 @@ import { MainFooter } from "@/components/main/MainFooter";
 import { getUserService } from "@/services/nexushop/userServices";
 import { verifyAdminService } from "@/services/nexushop/authServices";
 
-// Server component: reads the jwt cookie, verifies the user and
-// whether they are an admin, then hands the result to the client
-// MainHeader as props. Wrapped in Suspense below because reading
-// cookies is dynamic data.
 async function HeaderWithUser() {
   const cookieStore = await cookies();
   const jwtCookie = cookieStore.get("jwt");

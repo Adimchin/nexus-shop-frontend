@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { ShopClient } from "@/components/main/shop-page/ShopClient";
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
 import {
   getCategoriesService,
   getProducts,
@@ -24,13 +25,11 @@ export default async function ShopPage({
     filterParams;
 
   console.log(filterParams);
-  // get categories
   const { data: categories, error: categoriesError } =
     await getCategoriesService(0, 10);
   if (categoriesError) {
     throw new Error("please try again later");
   }
-  // get products
   const productPerPage = 8;
   const offset = (Number(page ?? 1) - 1) * productPerPage;
   const { data: products, error: productsError, count, maxProductPrice } = await getProducts(
@@ -53,7 +52,7 @@ export default async function ShopPage({
 
   return (
     <main className="bg-white">
-      <Suspense fallback={null}>
+      <Suspense fallback={<LoadingSpinner />}>
         <ShopClient products={products} categories={categories} count={count} page={page} maxProductPrice={maxProductPrice} />
       </Suspense>
     </main>

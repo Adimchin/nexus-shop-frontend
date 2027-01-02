@@ -35,10 +35,8 @@ const benefits = [
 export default function HomePage() {
   return (
     <main className="bg-white">
-        {/* 2. Hero Section */}
         <HeroSection />
 
-        {/* 3. Category Section ("Shop by Category") */}
         <section
           className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 py-14 md:py-20"
           id="categories"
@@ -59,7 +57,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Featured Products ("Featured Products") */}
         <section
           className="scroll-mt-20 bg-slate-50/80 border-y border-slate-200/80 py-14 md:py-20"
           id="featured"
@@ -82,10 +79,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Promotional Banner */}
         <PromotionalBanner />
 
-        {/* 6. New Arrivals ("Just Arrived") */}
         <section
           className="max-w-7xl mx-auto scroll-mt-20 px-4 md:px-8 pb-16 md:pb-20"
           id="new-arrivals"
@@ -106,7 +101,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. Benefits Section */}
         <section className="border-y border-slate-200 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
@@ -136,7 +130,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Newsletter Section */}
         <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-18">
           <Reveal variant="scale">
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

@@ -35,7 +35,6 @@ export default async function AdminDashboard({
           </p>
           <ProductSection params={params} page="dashboard" />
         </div>
-        {/* */}
         <div className="">
           <div className="p-5 border bg-white rounded-lg border-[#6F778E]/20 w-70 space-y-2">
             <p className="font-medium text-xl text-black/90">Quick Actions</p>

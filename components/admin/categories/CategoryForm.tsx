@@ -123,7 +123,6 @@ export function CategoryForm({ mode = "add", category, id }: CategoryFormProp) {
     }
 
     if (mode === "edit" && fileName && category?.img_url.includes("/categories/")) {
-      // Database update succeeded and the image was replaced. Now delete the old image.
       const oldImagePath = getStoragePath(category.img_url, "categories");
 
       try {

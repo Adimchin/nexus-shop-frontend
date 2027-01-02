@@ -21,9 +21,7 @@ export default async function VerifyEmailPageMain({searchParams}: {searchParams:
 
   return (
     <>
-      {/* Top Navigation / Header */}
       <AuthHeader />
-      {/* Main Sign-up Card Area */}
       <main className="w-full flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12">
         <div className="flex flex-col w-full items-center">
           <div className="max-w-min w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
@@ -99,7 +97,6 @@ export default async function VerifyEmailPageMain({searchParams}: {searchParams:
           </div>
         </div>
       </main>
-      {/* Footer */}
       <AuthFooter />
     </>
   );

@@ -63,8 +63,6 @@ const login = async (loginData: {
 
   const { error, message, data, token, remember } = parsedRes;
 
-  // Only set the cookie after a successful login. Setting it first would
-  // store an undefined/empty token when the credentials are wrong.
   if (error || !token) {
     return { error: error ?? { message: "login failed" } };
   }

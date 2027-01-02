@@ -186,7 +186,6 @@ console.log(product?.category)
       setLoading(false);
       return;
     } else if (!editError && mode === "edit") {
-      // Database update succeeded. Now delete the old image.
       const oldImagePath = getStoragePath(String(product?.image));
 
       try {
