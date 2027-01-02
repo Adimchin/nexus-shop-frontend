@@ -98,7 +98,7 @@ export function ShopFilters({
             step={1000}
             name="maxPrice"
             type="range"
-            value={filterState.maxPrice ?? 0}
+            value={filterState.maxPrice ?? maxProductPrice}
             onChange={(event) => {
               setFilterState((prev) => ({
                 ...prev,
